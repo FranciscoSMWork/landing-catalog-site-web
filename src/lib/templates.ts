@@ -5,6 +5,7 @@ export const templateCategoryLabels: Record<TemplateCategory, string> = {
   empresas: "Empresas",
   campanhas: "Campanhas e vendas",
   saas: "SaaS e Tecnologia",
+  produtos: "Produtos, Saúde e Bem-estar",
 };
 
 // Categorias de catálogo podem ser mais específicas que os serviços contratáveis.
@@ -13,6 +14,7 @@ export const templateServiceCategories: Record<TemplateCategory, "profissionais"
   empresas: "empresas",
   campanhas: "campanhas",
   saas: "empresas",
+  produtos: "campanhas",
 };
 
 export function getActiveTemplates(templates: readonly Template[]): Template[] {

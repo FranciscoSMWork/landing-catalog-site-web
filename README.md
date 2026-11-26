@@ -10,7 +10,7 @@ npm run dev
 
 A aplicação fica em `src/app`. Os componentes reutilizáveis estão em
 `src/components`, as tipagens em `src/types` e os dados em `src/data`.
-O catálogo contém o FlowDesk; o array de serviços permanece como estrutura inicial.
+O catálogo contém o FlowDesk e o BemViver; o array de serviços permanece como estrutura inicial.
 
 ## Validação
 
@@ -145,7 +145,7 @@ desabilitado mesmo com dados válidos. Conferir também as larguras de 375, 768,
 
 ## Catálogo de modelos — Etapa 5
 
-O catálogo contém o FlowDesk, com prévias locais fornecidas pelo projeto de origem.
+O catálogo contém FlowDesk e BemViver, com recursos visuais locais.
 O estado vazio continua disponível quando não há modelos ativos. A Home permanece
 sem catálogo.
 
@@ -312,5 +312,85 @@ objeto tipado em `src/data/templates.ts`. Informar uma demonstração real no
 `demoUrl`, categoria existente (ou estender o tipo, labels e mapeamento de serviço)
 e `active: true` quando pronto. O cadastro alimenta automaticamente cards,
 filtros, contato, metadados e `generateStaticParams()`. Reexecutar o build para
-gerar o HTML da nova rota. BemViver e outros templates não foram cadastrados
-nesta etapa. Não é necessário alterar workflows nem copiar a aplicação de origem.
+gerar o HTML da nova rota. O terceiro template, destinado a cursos e produtos educacionais, permanece para uma etapa futura. Não é necessário alterar workflows nem copiar a aplicação de origem.
+
+
+## BemViver — integração ao catálogo (Etapa 8)
+
+O catálogo apresenta dois modelos ativos, mantendo a ordem de cadastro:
+
+| Modelo | Categoria | Slug / página | Demonstração | Contato / serviço inicial |
+| --- | --- | --- | --- | --- |
+| FlowDesk | SaaS e Tecnologia | `flowdesk` / `/modelos/flowdesk/` | https://landing-saas-demo.web.app | `/contato?modelo=flowdesk` / Site empresarial |
+| BemViver | Produtos, Saúde e Bem-estar | `bemviver` / `/modelos/bemviver/` | https://landing-wellness-demo.web.app | `/contato?modelo=bemviver` / Landing page para campanha |
+
+O cadastro continua em `src/data/templates.ts`. A categoria `produtos` usa os
+mesmos filtros e helpers e é mapeada para o serviço existente `campanhas`.
+A seleção pode ser alterada pelo visitante; o envio do formulário permanece
+desabilitado. Não há preenchimento automático de mensagem nem busca textual.
+
+Os campos opcionais `commercialTitle`, `details`, `commercialNotice` e
+`seoDescription` permitem conteúdo comercial e SEO por cadastro, sem condições
+por slug. Na ausência desses campos, o comportamento anterior é preservado.
+O BemViver tem canonical em `https://landing-catalog.web.app/modelos/bemviver/`
+e imagem Open Graph local. Não existe sitemap neste projeto.
+
+### Recursos visuais e funcionalidades verificadas
+
+Origem consultada exclusivamente em leitura:
+`/home/francisco/Documentos/Chico/Projetos/PorjetoLandginPage/VendaProduto/ChatGpt/1-landing-product-wellness`.
+
+Não há imagem Open Graph, foto de produto ou arquivo de mockup pronto nesse
+projeto. `src/components/product/ProductVisual.tsx` apresenta uma embalagem
+ilustrativa em HTML/CSS; nome, textos e paleta estão em `src/config/site.ts`.
+A capa `public/images/templates/bemviver/cover.webp` é uma **composição ilustrativa
+baseada nesse mockup e na identidade original**, produzida em 1200 × 630,
+26.970 bytes. Não é uma captura da demonstração nem um recurso raster original.
+A própria imagem identifica essa natureza. É o único novo recurso visual usado;
+as imagens do FlowDesk foram preservadas. Cards e galeria mantêm `object-contain`.
+
+Foram confirmadas as seções de produto, benefícios, características, utilização,
+depoimento demonstrativo, FAQ e chamadas para ação. A descrição de contato foi
+ajustada para **canais configuráveis**: os endereços externos do projeto original
+estão vazios e seus botões comerciais correspondentes ficam indisponíveis.
+O produto e o depoimento são fictícios; a contratação é da landing page, sem
+checkout, pagamentos, estoque, pedidos, banco de dados ou painel administrativo.
+
+### Conferência antes da publicação
+
+Executar os comandos de validação já documentados e conferir também:
+
+- `out/modelos/flowdesk/index.html` e `out/modelos/bemviver/index.html`.
+- `out/images/templates/flowdesk/` e `out/images/templates/bemviver/cover.webp`.
+- Todos com dois modelos; SaaS apenas FlowDesk; Produtos apenas BemViver;
+  categorias vazias e ação de limpar voltando aos dois modelos.
+- Os dois contatos, troca manual de serviço, ausência e valor inválido de modelo;
+  o botão de envio deve continuar desabilitado.
+
+O navegador headless continua bloqueado pelo sandbox (`setsockopt: Operation not
+permitted`). Testes de componentes e inspeção do HTML não comprovam hidratação
+nem layout no navegador. Antes da publicação, servir `out/` pelo comando HTTP
+já documentado e conferir catálogo, páginas individuais e contato em 320, 375,
+768, 1024 e 1440 px: imagens, alinhamento das ações, filtros, quebras de texto,
+overflow, navegação e console sem erros de JavaScript ou hidratação. Abrir as duas
+demonstrações e confirmar a nova aba. Uma captura real poderá substituir a
+composição após revisão, seguindo o procedimento documentado para o FlowDesk.
+
+Para futuros cadastros, continuar usando a mesma fonte de dados, recursos locais,
+tipagem e mapeamento de categorias. O modelo educacional não foi implementado.
+A integração não altera Home, infraestrutura, dependências ou publicação.
+
+Validação executada nesta integração: lint, `npx tsc --noEmit`, build Webpack e
+`check:export` aprovados. O build e a auditoria dos HTMLs, assets, SEO e links
+também passaram em cópia temporária sem `.next/` e `out/` anteriores, reutilizando
+as dependências instaladas (não foi um novo `npm ci`). Testes temporários de
+componentes com hooks simulados cobriram filtros, contato dos dois modelos,
+seleção editável, envio desabilitado, slugs inválidos e comparação exata dos
+dados/metadados do FlowDesk com o Git. Não substituem testes de navegador.
+A primeira tentativa de build falhou ao ler `TypeScript --showConfig` neste
+ambiente; a repetição com terminal PTY passou sem alteração de configuração.
+A inspeção HTTP local também foi bloqueada ao criar o socket.
+
+Classificação desta execução: **REPROVADO PARA PUBLICAÇÃO**, exclusivamente pelas
+verificações obrigatórias de navegador e responsividade ainda pendentes acima.
+Nenhum deploy, commit ou push foi realizado.

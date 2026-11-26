@@ -17,18 +17,20 @@ export async function generateMetadata({ params }: PageProps<"/modelos/[slug]">)
   const { slug } = await params;
   const template = getTemplateBySlug(templates, slug);
   if (!template) notFound();
-  const title = template.category === "saas"
+  const title = template.commercialTitle
+    ? `${template.commercialTitle} | Estúdio Web`
+    : template.category === "saas"
     ? `${template.name} — Landing Page para ${templateCategoryLabels[template.category]} | Estúdio Web`
     : `${template.name} | Estúdio Web`;
   const url = `https://landing-catalog.web.app/modelos/${encodeURIComponent(template.slug)}/`;
   return {
     title,
-    description: template.description,
+    description: template.seoDescription ?? template.description,
     alternates: { canonical: url },
     openGraph: {
       type: "website",
       title,
-      description: template.description,
+      description: template.seoDescription ?? template.description,
       url,
       images: [{ url: new URL(template.thumbnail, "https://landing-catalog.web.app").href, alt: `Apresentação do modelo ${template.name}` }],
     },

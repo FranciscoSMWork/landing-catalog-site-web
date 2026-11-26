@@ -20,8 +20,9 @@ export function TemplateDetails({ template }: { template: Template }) {
               <Badge>{templateCategoryLabels[template.category]}</Badge>
               {template.active && <Badge bordered>Disponível</Badge>}
             </div>
-            <Heading id="template-title" className="mt-6 text-balance">{template.name}</Heading>
+            <Heading id="template-title" className="mt-6 text-balance">{template.commercialTitle ?? template.name}</Heading>
             <p className="mt-6 text-muted-foreground sm:text-lg">{template.description}</p>
+            {template.details?.map((paragraph) => <p key={paragraph} className="mt-4 text-muted-foreground">{paragraph}</p>)}
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Link href={contactUrl} className={buttonStyles({ size: "lg" })}>Solicitar orçamento</Link>
               {template.demoUrl && (
@@ -49,6 +50,7 @@ export function TemplateDetails({ template }: { template: Template }) {
           <div className="max-w-reading">
             <Heading level="h2" id="customization-title">Um modelo com a sua identidade.</Heading>
             <p className="mt-6 text-muted-foreground">Este modelo pode ser personalizado com suas informações, identidade visual, imagens e conteúdos, conforme o escopo contratado.</p>
+            {template.commercialNotice && <p className="mt-4 text-sm text-muted-foreground">{template.commercialNotice}</p>}
             {template.category === "saas" && <p className="mt-4 text-sm text-muted-foreground">A contratação é da landing page personalizável, não do produto ou serviço ilustrado na demonstração. O software demonstrativo é fictício: não inclui backend, banco de dados, autenticação, processamento de pagamentos ou gestão real de projetos. Os planos e valores exibidos na demonstração não são preços de contratação da landing page.</p>}
           </div>
         </Container>
