@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <defs>
+    <linearGradient id="background" x2="1" y2="1"><stop stop-color="#f9f5ff"/><stop offset="1" stop-color="#e6d8fa"/></linearGradient>
+    <linearGradient id="arch" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d2b9f5"/></linearGradient>
+    <linearGradient id="sphere" x2="1" y2="1"><stop stop-color="#fdfbff"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+    <linearGradient id="plinth" x2="1" y2="1"><stop stop-color="#e5d3fa"/><stop offset="1" stop-color="#bca4df"/></linearGradient>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="17"/></filter>
+  </defs>
+  <rect width="800" height="800" rx="68" fill="url(#background)"/>
+  <circle cx="405" cy="345" r="274" fill="none" stroke="#a78bfa" stroke-opacity=".28" stroke-width="2"/>
+  <circle cx="405" cy="345" r="215" fill="#fff" fill-opacity=".25"/>
+  <ellipse cx="410" cy="640" rx="220" ry="45" fill="#654a91" opacity=".18" filter="url(#shadow)"/>
+  <path d="M200 590V310a170 170 0 0 1 340 0v280H200Zm105-3h130V310a65 65 0 0 0-130 0v277Z" fill="url(#arch)" fill-rule="evenodd"/>
+  <ellipse cx="465" cy="595" rx="180" ry="44" fill="#ad91d1" opacity=".25"/>
+  <path d="M284 555h355v75c0 22-79 40-178 40s-177-18-177-40z" fill="url(#plinth)"/>
+  <ellipse cx="461" cy="555" rx="177" ry="40" fill="#f7f0ff"/>
+  <circle cx="518" cy="433" r="105" fill="url(#sphere)"/>
+  <path d="M173 500 269 405l76 111-96 95z" fill="#8f64d7" opacity=".9"/>
+  <circle cx="613" cy="226" r="11" fill="#7c3aed" opacity=".45"/>
+  <circle cx="175" cy="280" r="6" fill="#7c3aed" opacity=".35"/>
+</svg>

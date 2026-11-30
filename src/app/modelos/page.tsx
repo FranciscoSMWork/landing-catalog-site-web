@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { TemplateCard } from "@/components/templates/TemplateCard";
-import { TemplateFilters } from "@/components/templates/TemplateFilters";
+import { TemplateGrid } from "@/components/templates/TemplateGrid";
 import { Badge } from "@/components/ui/Badge";
 import { buttonStyles } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -11,8 +11,15 @@ import { templates } from "@/data/templates";
 import { getActiveTemplates } from "@/lib/templates";
 
 export const metadata: Metadata = {
-  title: "Modelos de Sites e Landing Pages | Estúdio Web",
-  description: "Explore modelos de sites profissionais, empresariais e landing pages para campanhas. Escolha uma base e personalize seu projeto.",
+  title: "Modelos de Landing Pages Personalizáveis | Estúdio Web",
+  description: "Conheça nossos modelos de landing pages responsivas e personalizáveis. Escolha o design e a estrutura que mais combinam com sua marca.",
+  alternates: { canonical: "https://landing-catalog.web.app/modelos/" },
+  openGraph: {
+    type: "website",
+    title: "Modelos de Landing Pages Personalizáveis | Estúdio Web",
+    description: "Escolha o design e a estrutura que mais combinam com sua marca. Personalizamos sua landing page conforme a proposta do projeto.",
+    url: "https://landing-catalog.web.app/modelos/",
+  },
 };
 
 export default function TemplatesPage() {
@@ -23,24 +30,23 @@ export default function TemplatesPage() {
         <Container>
           <div className="max-w-reading">
             <Badge>NOSSOS MODELOS</Badge>
-            <Heading id="catalog-title" className="mt-6 text-balance">Encontre o ponto de partida para seu próximo site.</Heading>
-            <p className="mt-6 text-muted-foreground sm:text-lg">Explore modelos profissionais que podem ser personalizados para representar sua identidade, seus serviços e seus objetivos.</p>
+            <Heading id="catalog-title" className="mt-6 text-balance">Encontre o modelo ideal para sua marca</Heading>
+            <p className="mt-6 text-muted-foreground sm:text-lg">Escolha a estrutura que mais combina com seu negócio. Personalizamos textos, imagens, cores e identidade visual de acordo com a proposta do seu projeto.</p>
           </div>
         </Container>
       </Section>
       <Section aria-labelledby="available-templates-title" className="border-t border-border">
         <Container>
           <Heading level="h2" id="available-templates-title" className="mb-8">Modelos disponíveis</Heading>
-          <TemplateFilters
-            items={activeTemplates.map((template) => ({ id: template.id, category: template.category, content: <TemplateCard template={template} /> }))}
-            emptyState={
-              <div className="rounded-lg border border-border bg-surface p-6 sm:p-8">
-                <Heading level="h3">Novos modelos em preparação.</Heading>
-                <p className="mt-4 max-w-2xl text-muted-foreground">Estamos preparando uma seleção de modelos profissionais. Enquanto isso, você pode entrar em contato para conversar sobre seu projeto.</p>
-                <Link href="/contato" className={buttonStyles({ variant: "outline", className: "mt-6 w-full sm:w-auto" })}>Conversar sobre meu projeto</Link>
-              </div>
-            }
-          />
+          {activeTemplates.length > 0 ? (
+            <TemplateGrid>{activeTemplates.map((template) => <li key={template.id} className="min-w-0"><TemplateCard template={template} /></li>)}</TemplateGrid>
+          ) : (
+            <div className="rounded-lg border border-border bg-surface p-6 sm:p-8">
+              <Heading level="h3">Novos modelos em preparação.</Heading>
+              <p className="mt-4 max-w-2xl text-muted-foreground">Entre em contato para conversar sobre seu projeto.</p>
+              <Link href="/contato" className={buttonStyles({ variant: "outline", className: "mt-6 w-full sm:w-auto" })}>Conversar sobre meu projeto</Link>
+            </div>
+          )}
         </Container>
       </Section>
     </>

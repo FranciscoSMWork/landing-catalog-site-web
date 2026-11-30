@@ -29,7 +29,7 @@ export default function ContactPage() {
           <Heading level="h2" id="form-title">Sobre o seu projeto</Heading>
           <div className="mt-8">
             <Suspense fallback={<p role="status" className="text-muted-foreground">Carregando formulário…</p>}>
-              <ContactForm models={getActiveTemplates(templates).map(({ slug, name, category }) => ({ slug, name, category }))} />
+              <ContactForm models={getActiveTemplates(templates).map(({ slug, name }) => ({ slug, name }))} />
             </Suspense>
             <noscript>Ative o JavaScript para visualizar o formulário. O envio estará disponível em breve.</noscript>
           </div>

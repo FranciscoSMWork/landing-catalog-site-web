@@ -10,7 +10,7 @@ npm run dev
 
 A aplicação fica em `src/app`. Os componentes reutilizáveis estão em
 `src/components`, as tipagens em `src/types` e os dados em `src/data`.
-O catálogo contém o FlowDesk e o BemViver; o array de serviços permanece como estrutura inicial.
+O catálogo apresenta Modelo 01 — Essencial e Modelo 02 — Moderno, estruturas de landing pages personalizáveis para diferentes marcas, produtos, serviços e campanhas. A escolha considera design, organização das seções e preferências de apresentação.
 
 ## Validação
 
@@ -40,7 +40,7 @@ Após cadastrar modelos, executar um novo build para gerar suas páginas.
 `cacheComponents` e `partialPrefetching` foram removidos: o build com PPR
 falha com `Invariant: PPR cannot be enabled in export mode`.
 
-Próxima etapa: definir o design system e desenvolver a página inicial.
+Os nomes técnicos dos sites Firebase das demonstrações permanecem inalterados.
 
 ## Design System — Etapa 2
 
@@ -143,62 +143,134 @@ vazios ou com e-mail inválido para verificar os erros. O botão deve continuar
 desabilitado mesmo com dados válidos. Conferir também as larguras de 375, 768,
 1280 e 1440 px e executar `npm run build` para validar a exportação estática.
 
-## Catálogo de modelos — Etapa 5
+## Catálogo de landing pages personalizáveis — Etapa 9.5
 
-O catálogo contém FlowDesk e BemViver, com recursos visuais locais.
-O estado vazio continua disponível quando não há modelos ativos. A Home permanece
-sem catálogo.
+| Modelo | Estilo | Página / contato | Demonstração |
+| --- | --- | --- | --- |
+| Modelo 01 — Essencial | Elegante e minimalista; estrutura direta, benefícios, características, etapas e depoimentos demonstrativos | `/modelos/essencial/` · `/contato?modelo=essencial` | https://landing-wellness-demo.web.app |
+| Modelo 02 — Moderno | Dinâmico e sofisticado; estrutura abrangente, diferenciais, etapas e comparação de opções comerciais | `/modelos/moderno/` · `/contato?modelo=moderno` | https://landing-saas-demo.web.app |
 
-### Cadastrar um modelo
+Cada modelo pode ser adaptado a diferentes segmentos. Textos, logotipo, imagens,
+cores, benefícios, depoimentos reais autorizados, FAQ, CTAs e canais de contato
+podem ser personalizados conforme a proposta contratada. O Moderno permite
+configurar a exibição de preços na seção de opções; isso não representa preço
+de contratação da landing page. O catálogo não é um editor automático de sites.
 
-1. Adicionar imagens aprovadas em `public/images/templates/<slug>/`.
-2. Adicionar um objeto ao array de `src/data/templates.ts`. O arquivo contém
-   um exemplo **comentado e fictício**, que não aparece no catálogo.
-3. Preencher `id` e `slug` únicos (slug simples, sem espaços ou barras), `name`,
-   `description`, `category`, `thumbnail`, `images`, `features` e `active`.
-   Categorias aceitas: `profissionais`, `empresas`, `campanhas` e `saas`.
-4. Informar caminhos locais como `/images/templates/<slug>/capa.webp`.
-   `images` pode ser vazio; a imagem principal aparece sempre. Repetições da
-   imagem principal na galeria são ignoradas. Imagens usam `next/image` com
-   `unoptimized`, sem depender do otimizador de imagens em tempo de execução.
-5. Informar `demoUrl` somente quando existir uma demonstração HTTP(S) real.
-   Se o campo for omitido, o botão de demonstração não aparece.
-6. Definir `active: true` somente quando os dados estiverem prontos. Modelos
-   inativos ficam fora do catálogo, dos slugs estáticos e da seleção no contato.
-7. Executar lint, TypeScript e `npm run build` novamente para gerar as páginas.
-   Para remover um modelo já publicado, publicar novamente a exportação completa
-   após desativá-lo, removendo também os artefatos antigos da hospedagem.
+### Arquitetura, categorias e ordenação
 
-`src/lib/templates.ts` concentra a consulta de ativos, filtro por categoria,
-busca por slug, slugs disponíveis e nomes de categorias. Os helpers recebem
-os dados como argumento; os arquivos de cadastro não são importados pelo filtro
-cliente. Os cards são renderizados no servidor e passados ao filtro como conteúdo.
+`src/data/templates.ts` é a fonte única dos dois registros ativos. A ordem do
+array determina a ordem comercial 01 → 02, sem ordenação alfabética. IDs internos
+históricos permanecem estáveis para evitar mudanças desnecessárias; não são nomes
+comerciais. `src/types/template.ts` define a tipagem e os campos opcionais para
+conteúdo completo, avisos comerciais e descrição SEO.
 
-A rota `/modelos/[slug]` gera parâmetros somente dos modelos ativos. Quando não
-há nenhum, mantém o marcador técnico `__empty__` com retorno 404 exigido por esta
-versão do export. Não usar esse slug em um cadastro. O marcador não
-representa um modelo nem conteúdo comercial. Slugs desconhecidos ou inativos
-são tratados por `notFound()`, incluindo na geração de metadados.
+As categorias agora representam estilo: `minimalista` e `moderno`, com rótulos em
+`src/lib/templates.ts`. Não representam segmentos ou restrições de uso. Os filtros
+visíveis foram retirados porque há apenas dois modelos: `/modelos` renderiza o
+`TemplateGrid` diretamente no servidor, sem montar `TemplateFilters` e sem estado
+oculto. O componente de filtros e o helper `filterTemplatesByCategory` permanecem
+disponíveis e testados para uma eventual reativação. Não há busca textual.
 
-### Testar localmente
+`TemplateCard`, `TemplateDetails` e `TemplateGallery` continuam genéricos. Os cards
+têm um único CTA primário de largura total para a demonstração, sem links para
+as páginas internas nem links aninhados. Imagens
+mantêm proporção com `object-contain`; cards usam coluna flexível para alinhar ações.
+A Home continua institucional, sem listagem completa dos modelos.
 
-Executar `npm run dev` e abrir `/modelos`. Com o cadastro vazio, deve aparecer
-“Novos modelos em preparação”. Após cadastrar modelos reais aprovados:
+### Compatibilidade com os endereços anteriores
 
-- Alternar Todos, Profissionais, Empresas e Campanhas e vendas, inclusive com
-  Tab/Enter/Espaço. A categoria selecionada usa `aria-pressed` e a contagem tem
-  anúncio acessível. Categorias sem resultados oferecem retorno para Todos.
-- Abrir um card, conferir imagens, características e o botão opcional de demo.
-- Usar “Solicitar orçamento”: `/contato?modelo=<slug>` mostra o nome do modelo
-  e pré-seleciona sua categoria. O select continua editável e o envio desabilitado.
-- Se `modelo` e `servico` forem válidos simultaneamente, a categoria do modelo
-  tem prioridade. Modelo inválido ou inativo é ignorado, preservando `servico`
-  quando válido. A navegação para outro modelo reinicia os campos sem persistência.
-- Conferir o grid e a galeria em 375, 768, 1280 e 1440 px. O grid usa uma coluna
-  no mobile, duas a partir de 768 px e três a partir de 1024 px.
-- Confirmar no build a geração das páginas apenas dos modelos ativos e o 404
-  para slugs inexistentes. Não publicar a demonstração do Design System.
+Os aliases estão centralizados em `templateSlugAliases` e `resolveTemplateSlug`:
 
+- `bemviver` → `essencial`.
+- `flowdesk` → `moderno`.
+
+`generateStaticParams` gera as novas rotas e as duas rotas históricas. As antigas
+são páginas estáticas de compatibilidade com link HTML para a nova página,
+canonical apontando para a nova URL e `noindex, follow`. Não há redirecionamento
+HTTP 301 nem navegação automática. O link funciona sem JavaScript. Essas páginas
+não representam novos registros nem aparecem como cards. Slugs desconhecidos ou
+inativos continuam em `notFound()`. Não existe sitemap, robots customizado,
+Twitter Card ou dados estruturados de produtos neste projeto; não foram criados.
+
+### Contato independente da finalidade comercial
+
+`/contato?modelo=essencial` e `/contato?modelo=moderno` selecionam o modelo visual.
+Os parâmetros antigos continuam aceitos, exibindo os nomes atuais. Valores
+inválidos ou ausentes não selecionam um modelo como fallback.
+
+O select **Modelo visual (opcional)** permite trocar ou limpar a escolha. O tipo
+de projeto é independente: somente `servico=profissionais`, `empresas` ou
+`campanhas` pode pré-selecioná-lo. O visitante pode alterar ambas as escolhas;
+um estilo visual não determina automaticamente uma finalidade comercial.
+Ao navegar para outro modelo/serviço, os campos são reiniciados como antes.
+
+O envio permanece desabilitado, com `preventDefault` no submit. Não há backend,
+integrações, persistência, mensagem falsa de sucesso ou preenchimento automático
+da descrição. Os dados institucionais de contato foram preservados.
+
+### Imagens atuais e origem
+
+Recursos copiados sem alteração dos projetos fornecidos, consultados somente em
+leitura sob `VendaProduto/ChatGpt/`:
+
+| Arquivo no catálogo | Projeto / arquivo de origem | Dimensões | Bytes |
+| --- | --- | --- | --- |
+| `public/images/templates/essencial/cover.webp` | `1-landing-product-wellness/public/images/modelo-01-catalogo.webp` | 1200 × 630 | 28.784 |
+| `public/images/templates/essencial/abstract.svg` | `1-landing-product-wellness/public/images/essencial-abstract.svg` | viewBox 800 × 800 | 1.683 |
+| `public/images/templates/moderno/cover.webp` | `2-landing-template-saas/public/images/modelo-02-catalogo.webp` | 1200 × 630 | 34.914 |
+| `public/images/templates/moderno/abstract.svg` | `2-landing-template-saas/public/images/modelo-02-abstrato.svg` | viewBox 1000 × 720 | 3.101 |
+
+As capas são **composições demonstrativas**, não capturas reais das páginas.
+Os SVGs são composições abstratas originais, sem interfaces de software ou
+embalagens. A galeria identifica essa natureza e não duplica imagens. A imagem
+social PNG do Moderno foi inspecionada, mas não copiada porque a capa já atende
+ao Open Graph. Os arquivos originais permanecem nos respectivos projetos.
+
+Foram removidos somente os recursos obsoletos sem referências válidas no catálogo:
+`public/images/templates/bemviver/cover.webp`,
+`public/images/templates/flowdesk/cover.webp` e
+`public/images/templates/flowdesk/dashboard.svg`. Não são necessários para as
+páginas de compatibilidade, que apontam para as páginas atuais.
+
+### Adicionar futuros modelos
+
+1. Adicionar recursos aprovados em `public/images/templates/<slug>/`.
+2. Cadastrar um único objeto tipado em `src/data/templates.ts`, na ordem comercial
+   desejada: `id`, `slug`, `name`, `description`, `details`, `category`, `thumbnail`,
+   `images`, `demoUrl`, `features`, `active` e campos opcionais de SEO/aviso.
+3. Usar uma categoria de estilo existente ou estender tipo e rótulos, sem associar
+   automaticamente estilo a serviço. Registrar aliases somente em renomeações.
+4. Conferir rotas, imagens, contato e metadados; executar as validações abaixo.
+
+Modelos inativos ficam fora da listagem, do contato e dos slugs gerados, inclusive
+aliases. O marcador técnico `__empty__` mantém o tratamento existente para um
+catálogo vazio e não é um modelo comercial. O Modelo 03 não foi cadastrado.
+
+### Validação e conferência manual
+
+```bash
+npm run lint
+npx next typegen
+npx tsc --noEmit
+node tests/catalog.test.mjs
+npm run build
+npm run check:export
+node tests/export.test.mjs
+```
+
+Não existem scripts npm `test` ou `typecheck`; os testes usam o runner nativo do
+Node e o TypeScript já instalado, sem novas dependências. `catalog.test.mjs`
+exercita dados, aliases, filtros preservados, componentes, metadados e contato com
+hooks simulados. Não é um teste de hidratação. `export.test.mjs` audita os arquivos
+reais de `out/`, imagens, links, SEO e páginas de compatibilidade, após o build.
+
+Conferir `/modelos`, `/modelos/essencial/`, `/modelos/moderno/`, as duas rotas
+históricas e os contatos com parâmetros novos, antigos, ausentes e inválidos.
+Em navegador, revisar 320, 375, 768, 1024 e 1440 px: grid, alinhamento de botões,
+legibilidade, galeria, imagens, overflow, header/footer, menu quando aplicável,
+foco/teclado, mudança manual dos selects e console sem erros de hidratação.
+Abrir ambas as demonstrações em nova aba e verificar os links de orçamento.
+Testar os links das páginas antigas também com JavaScript desabilitado.
 
 ## Build de produção e Firebase Hosting
 
@@ -250,147 +322,80 @@ Abrir `http://localhost:3100/` e as rotas institucionais com barra final.
 O `404.html` é usado pelo Firebase para rotas desconhecidas.
 
 
-## FlowDesk — integração ao catálogo (Etapa 7.4)
+## Resultado da validação da Etapa 9.5
 
-- Cadastro: `src/data/templates.ts`; id/slug `flowdesk`, nome `FlowDesk`, ativo.
-- Categoria: `saas`, exibida como **SaaS e Tecnologia**. Os filtros são derivados
-  de `templateCategoryLabels` em `src/lib/templates.ts`, sem uma lista paralela.
-- Página: `/modelos/flowdesk/`; exportação em `out/modelos/flowdesk/index.html`.
-- Demonstração externa: `https://landing-saas-demo.web.app`, com nova aba e
-  `noopener noreferrer`. A aplicação original continua independente.
-- Orçamento: `/contato?modelo=flowdesk`. O formulário mostra o nome do modelo e
-  seleciona **Site empresarial**. O mapeamento de categorias de catálogo para
-  serviços fica em `templateServiceCategories`; o visitante pode alterar a opção.
-  O envio continua desabilitado, conforme a estrutura comercial atual.
-- O produto comercial é a **landing page personalizável**. A interface do SaaS
-  e seus planos são demonstrativos; não incluem backend, autenticação, pagamentos
-  ou gestão real de projetos. Nenhum preço da demo é usado como orçamento.
-- A página individual usa Metadata API para título, descrição, canonical e
-  Open Graph, incluindo a imagem local no domínio institucional informado.
+- Lint e TypeScript aprovados no projeto e na cópia limpa.
+- Sete testes de dados/componentes e quatro testes dos arquivos exportados
+  aprovados nos dois ambientes. Não existia uma suíte de testes no repositório;
+  as duas suítes foram adicionadas sem modificar dependências ou scripts npm.
+- Build Webpack e `check:export` aprovados nos dois ambientes. A cópia temporária
+  começou sem `.next/`, `out/` ou `next-env.d.ts`; reutilizou `node_modules` por
+  symlink devido às restrições do ambiente, sem novo `npm ci`.
+- Algumas tentativas do build encontraram novamente a falha ambiental ao ler
+  `TypeScript --showConfig`; a repetição passou sem alterar configurações.
+- HTMLs de Home, catálogo, contato, Essencial, Moderno e dos aliases gerados.
+  Assets locais e links internos de todos os HTMLs exportados foram verificados;
+  CSS e JavaScript estão presentes. A rota de demonstração do Design System está
+  excluída. A exportação não depende de servidor Node.js em produção.
+- Auditoria de referências antigas: IDs internos históricos, aliases e URLs de
+  demonstração são as únicas referências antigas no código comercial. O README
+  registra caminhos de origem e recursos removidos como histórico justificado.
+  O texto público dos HTMLs não contém as antigas marcas ou categorias exclusivas.
+  IDs históricos podem existir nos payloads técnicos; não são rótulos ao visitante.
+- Comparação SHA-256 de 46 arquivos do Modelo 01 e 61 arquivos do Modelo 02,
+  além do Git status de ambos, confirmou preservação dos projetos de origem.
+  As quatro imagens copiadas têm bytes idênticos às respectivas fontes.
+- Git diff confirmou preservação de Home, seções institucionais, header/footer,
+  CSS institucional, Next.js, PostCSS, dependências, lockfile, Firebase e workflows.
+- Chrome headless foi bloqueado em `setsockopt`; servidor Python e acesso HTTP
+  local também foram bloqueados ao criar sockets. Não houve validação funcional
+  ou visual no navegador, nem captura de tela da aplicação nesta etapa.
 
-### Origem dos recursos visuais
+Classificação: **REPROVADO PARA PUBLICAÇÃO** enquanto a conferência obrigatória
+em navegador descrita acima estiver pendente: cinco larguras, overflow, foco,
+seletores, imagens, aliases, links externos e console/hidratação. A implementação
+e as validações automatizadas estão concluídas. Nenhum deploy, commit ou push foi
+realizado; a publicação continua pelo CI/CD existente após a revisão manual.
 
-Recursos consultados em modo somente leitura no projeto independente:
-`/home/francisco/Documentos/Chico/Projetos/PorjetoLandginPage/VendaProduto/ChatGpt/2-landing-template-saas`.
-
-| Recurso no catálogo | Origem | Dimensões e uso |
-| --- | --- | --- |
-| `public/images/templates/flowdesk/cover.webp` | `public/images/flowdesk-social.png` | 1200 × 630; imagem oficial de apresentação, convertida para WebP sem recorte |
-| `public/images/templates/flowdesk/dashboard.svg` | `public/images/flowdesk-preview.svg` | 1000 × 720; interface ilustrativa original, copiada sem alteração |
-
-Esses recursos são do projeto FlowDesk fornecido pelo usuário. Não foram
-adicionadas imagens de terceiros. A capa **não é uma captura do site publicado**.
-A tentativa de captura automática foi bloqueada pela restrição de sockets do
-ambiente. Há uma imagem principal representativa local; uma captura real da
-landing page pode substituí-la futuramente, após revisão.
-
-Para obter uma captura manual: abrir a demonstração publicada em Chrome,
-configurar o viewport desktop em 1440 × 1080, aguardar fontes e imagens e usar
-DevTools → comando “Capture screenshot”. Conferir header, hero e prévia do
-produto; exportar em WebP e substituir `cover.webp`, preservando a proporção.
-O card usa `object-contain` para não cortar o conteúdo. Não publicar uma imagem
-que pareça confirmar a existência do software demonstrado.
-
-### Validação da integração e próximos cadastros
-
-```bash
-npm run lint
-npx tsc --noEmit
-npm run build
-npm run check:export
-```
-
-Não há scripts `typecheck` ou `test` neste projeto; usar TypeScript diretamente.
-Após o build, conferir `out/modelos/flowdesk/index.html` e os dois arquivos em
-`out/images/templates/flowdesk/`, além das páginas institucionais. Testar Todos,
-SaaS e Tecnologia, categorias sem resultados e a ação de limpar filtros. Conferir
-`/contato?modelo=flowdesk`, a troca manual do tipo e um slug de modelo inválido.
-A revisão no navegador deve cobrir 320, 375, 768, 1024 e 1440 px.
-
-Para incluir um futuro modelo aprovado, adicionar seus arquivos locais e um
-objeto tipado em `src/data/templates.ts`. Informar uma demonstração real no
-`demoUrl`, categoria existente (ou estender o tipo, labels e mapeamento de serviço)
-e `active: true` quando pronto. O cadastro alimenta automaticamente cards,
-filtros, contato, metadados e `generateStaticParams()`. Reexecutar o build para
-gerar o HTML da nova rota. O terceiro template, destinado a cursos e produtos educacionais, permanece para uma etapa futura. Não é necessário alterar workflows nem copiar a aplicação de origem.
+Arquivos criados: as quatro imagens em `public/images/templates/essencial/` e
+`public/images/templates/moderno/`, além de `tests/catalog.test.mjs` e
+`tests/export.test.mjs`. Arquivos modificados: este README,
+`src/types/template.ts`, `src/data/templates.ts`, `src/lib/templates.ts`,
+`src/app/modelos/page.tsx`, `src/app/modelos/[slug]/page.tsx`,
+`src/app/contato/page.tsx`, `src/components/contact/ContactForm.tsx` e os componentes
+`TemplateCard.tsx`, `TemplateDetails.tsx` e `TemplateGallery.tsx` em
+`src/components/templates/`. Os três recursos removidos estão discriminados
+na seção de imagens acima. As páginas antigas são geradas pela mesma rota
+reutilizável, sem criar arquivos de página específicos ou registros duplicados.
 
 
-## BemViver — integração ao catálogo (Etapa 8)
+## Simplificação da navegação — Etapa 9.5.1
 
-O catálogo apresenta dois modelos ativos, mantendo a ordem de cadastro:
+`TemplateCard` apresenta somente **Ver demonstração**, com estilo `primary`,
+largura total, altura mínima de 48 px, hover, foco visível e ícone decorativo de
+link externo. O destino vem de `demoUrl`, abre em nova aba e usa
+`rel="noopener noreferrer"`. Não há condições específicas por modelo. O texto
+acessível identifica o modelo e a abertura de nova aba. Sem `demoUrl`, o card
+não inventa outro destino. A coluna flexível mantém o alinhamento das ações.
 
-| Modelo | Categoria | Slug / página | Demonstração | Contato / serviço inicial |
-| --- | --- | --- | --- | --- |
-| FlowDesk | SaaS e Tecnologia | `flowdesk` / `/modelos/flowdesk/` | https://landing-saas-demo.web.app | `/contato?modelo=flowdesk` / Site empresarial |
-| BemViver | Produtos, Saúde e Bem-estar | `bemviver` / `/modelos/bemviver/` | https://landing-wellness-demo.web.app | `/contato?modelo=bemviver` / Landing page para campanha |
+O botão removido, **Conhecer modelo**, apontava para `/modelos/<slug>` no código
+inspecionado, com os novos slugs. Não foi encontrado link incorreto para os aliases
+no card, título ou imagem. A mudança elimina essa etapa intermediária; não foi
+possível reproduzir o relato no site publicado com o navegador deste ambiente.
+As páginas individuais e de compatibilidade continuam geradas e testadas,
+incluindo SEO, canonical, contato e demonstração. A navegação institucional de
+contato e os seletores independentes permanecem como antes, com envio desabilitado.
 
-O cadastro continua em `src/data/templates.ts`. A categoria `produtos` usa os
-mesmos filtros e helpers e é mapeada para o serviço existente `campanhas`.
-A seleção pode ser alterada pelo visitante; o envio do formulário permanece
-desabilitado. Não há preenchimento automático de mensagem nem busca textual.
+Os testes de cards e HTML exportado verificam CTA único, ausência do link removido,
+destinos centralizados, nova aba, segurança, estilo principal e navegação para
+contato. A revisão manual ainda deve conferir 320, 375, 768, 1024 e 1440 px,
+alinhamento, espaços, contraste, foco/teclado, overflow e abertura das demos.
 
-Os campos opcionais `commercialTitle`, `details`, `commercialNotice` e
-`seoDescription` permitem conteúdo comercial e SEO por cadastro, sem condições
-por slug. Na ausência desses campos, o comportamento anterior é preservado.
-O BemViver tem canonical em `https://landing-catalog.web.app/modelos/bemviver/`
-e imagem Open Graph local. Não existe sitemap neste projeto.
-
-### Recursos visuais e funcionalidades verificadas
-
-Origem consultada exclusivamente em leitura:
-`/home/francisco/Documentos/Chico/Projetos/PorjetoLandginPage/VendaProduto/ChatGpt/1-landing-product-wellness`.
-
-Não há imagem Open Graph, foto de produto ou arquivo de mockup pronto nesse
-projeto. `src/components/product/ProductVisual.tsx` apresenta uma embalagem
-ilustrativa em HTML/CSS; nome, textos e paleta estão em `src/config/site.ts`.
-A capa `public/images/templates/bemviver/cover.webp` é uma **composição ilustrativa
-baseada nesse mockup e na identidade original**, produzida em 1200 × 630,
-26.970 bytes. Não é uma captura da demonstração nem um recurso raster original.
-A própria imagem identifica essa natureza. É o único novo recurso visual usado;
-as imagens do FlowDesk foram preservadas. Cards e galeria mantêm `object-contain`.
-
-Foram confirmadas as seções de produto, benefícios, características, utilização,
-depoimento demonstrativo, FAQ e chamadas para ação. A descrição de contato foi
-ajustada para **canais configuráveis**: os endereços externos do projeto original
-estão vazios e seus botões comerciais correspondentes ficam indisponíveis.
-O produto e o depoimento são fictícios; a contratação é da landing page, sem
-checkout, pagamentos, estoque, pedidos, banco de dados ou painel administrativo.
-
-### Conferência antes da publicação
-
-Executar os comandos de validação já documentados e conferir também:
-
-- `out/modelos/flowdesk/index.html` e `out/modelos/bemviver/index.html`.
-- `out/images/templates/flowdesk/` e `out/images/templates/bemviver/cover.webp`.
-- Todos com dois modelos; SaaS apenas FlowDesk; Produtos apenas BemViver;
-  categorias vazias e ação de limpar voltando aos dois modelos.
-- Os dois contatos, troca manual de serviço, ausência e valor inválido de modelo;
-  o botão de envio deve continuar desabilitado.
-
-O navegador headless continua bloqueado pelo sandbox (`setsockopt: Operation not
-permitted`). Testes de componentes e inspeção do HTML não comprovam hidratação
-nem layout no navegador. Antes da publicação, servir `out/` pelo comando HTTP
-já documentado e conferir catálogo, páginas individuais e contato em 320, 375,
-768, 1024 e 1440 px: imagens, alinhamento das ações, filtros, quebras de texto,
-overflow, navegação e console sem erros de JavaScript ou hidratação. Abrir as duas
-demonstrações e confirmar a nova aba. Uma captura real poderá substituir a
-composição após revisão, seguindo o procedimento documentado para o FlowDesk.
-
-Para futuros cadastros, continuar usando a mesma fonte de dados, recursos locais,
-tipagem e mapeamento de categorias. O modelo educacional não foi implementado.
-A integração não altera Home, infraestrutura, dependências ou publicação.
-
-Validação executada nesta integração: lint, `npx tsc --noEmit`, build Webpack e
-`check:export` aprovados. O build e a auditoria dos HTMLs, assets, SEO e links
-também passaram em cópia temporária sem `.next/` e `out/` anteriores, reutilizando
-as dependências instaladas (não foi um novo `npm ci`). Testes temporários de
-componentes com hooks simulados cobriram filtros, contato dos dois modelos,
-seleção editável, envio desabilitado, slugs inválidos e comparação exata dos
-dados/metadados do FlowDesk com o Git. Não substituem testes de navegador.
-A primeira tentativa de build falhou ao ler `TypeScript --showConfig` neste
-ambiente; a repetição com terminal PTY passou sem alteração de configuração.
-A inspeção HTTP local também foi bloqueada ao criar o socket.
-
-Classificação desta execução: **REPROVADO PARA PUBLICAÇÃO**, exclusivamente pelas
-verificações obrigatórias de navegador e responsividade ainda pendentes acima.
-Nenhum deploy, commit ou push foi realizado.
+Validação da Etapa 9.5.1: lint, TypeScript, oito testes de dados/componentes,
+quatro testes de exportação, build Webpack e `check:export` aprovados. As quatro
+rotas individuais/históricas e seus metadados permanecem exportados. A comparação
+com o estado inicial desta etapa confirmou mudanças somente no card, nas duas
+suítes e neste README, além dos artefatos gerados de build/cache. A criação de
+socket local continua bloqueada (`Operation not permitted`); a conferência visual
+e funcional em navegador permanece pendente. Nenhum commit, push ou deploy foi
+realizado. As alterações locais preexistentes da Etapa 9.5 foram preservadas.

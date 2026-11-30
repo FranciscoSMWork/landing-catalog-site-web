@@ -49,9 +49,8 @@ export function TemplateDetails({ template }: { template: Template }) {
         <Container>
           <div className="max-w-reading">
             <Heading level="h2" id="customization-title">Um modelo com a sua identidade.</Heading>
-            <p className="mt-6 text-muted-foreground">Este modelo pode ser personalizado com suas informações, identidade visual, imagens e conteúdos, conforme o escopo contratado.</p>
+            <p className="mt-6 text-muted-foreground">Este modelo pode ser personalizado com seu logotipo, textos, imagens, cores, identidade visual, benefícios, perguntas frequentes e chamadas para ação, conforme o escopo contratado. Links e canais de contato podem ser configurados para sua marca.</p>
             {template.commercialNotice && <p className="mt-4 text-sm text-muted-foreground">{template.commercialNotice}</p>}
-            {template.category === "saas" && <p className="mt-4 text-sm text-muted-foreground">A contratação é da landing page personalizável, não do produto ou serviço ilustrado na demonstração. O software demonstrativo é fictício: não inclui backend, banco de dados, autenticação, processamento de pagamentos ou gestão real de projetos. Os planos e valores exibidos na demonstração não são preços de contratação da landing page.</p>}
           </div>
         </Container>
       </Section>

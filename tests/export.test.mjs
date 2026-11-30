@@ -1,0 +1,96 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import fs from "node:fs";
+import path from "node:path";
+
+const output = path.resolve("out");
+const read = (relative) => fs.readFileSync(path.join(output, relative), "utf8");
+const files = (directory) => fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => entry.isDirectory() ? files(path.join(directory, entry.name)) : [path.join(directory, entry.name)]);
+const attributes = (tag) => Object.fromEntries([...tag.matchAll(/([\w:-]+)="([^"]*)"/g)].map((match) => [match[1], match[2].replaceAll("&amp;", "&")]));
+const tags = (html, name) => [...html.matchAll(new RegExp(`<${name}\\b[^>]*>`, "g"))].map((match) => attributes(match[0]));
+const metadata = (html, key) => tags(html, "meta").find((tag) => tag.name === key || tag.property === key)?.content;
+const canonical = (html) => tags(html, "link").find((tag) => tag.rel === "canonical")?.href;
+const models = [
+  { slug: "essencial", old: "bemviver", name: "Modelo 01 — Essencial", demo: "https://landing-wellness-demo.web.app", size: 28784 },
+  { slug: "moderno", old: "flowdesk", name: "Modelo 02 — Moderno", demo: "https://landing-saas-demo.web.app", size: 34914 },
+];
+
+test("all commercial and compatibility HTML files exist and catalog has only two cards in numeric order", () => {
+  for (const route of ["", "contato", "modelos", ...models.flatMap((m) => [`modelos/${m.slug}`, `modelos/${m.old}`])]) {
+    assert.ok(read(path.join(route, "index.html")).includes("<html"));
+  }
+  const catalog = read("modelos/index.html");
+  assert.ok(catalog.indexOf(models[0].name) < catalog.indexOf(models[1].name));
+  assert.equal(tags(catalog, "h3").length, 2);
+  assert.ok(!catalog.includes("Filtrar modelos por categoria") && !catalog.includes("aria-pressed"));
+  assert.ok(!catalog.includes("Conhecer modelo"));
+  for (const model of models) {
+    assert.ok(!tags(catalog, "a").some((link) => link.href.replace(/\/$/, "") === `/modelos/${model.slug}`));
+    const demos = tags(catalog, "a").filter((link) => link.href === model.demo);
+    assert.equal(demos.length, 1);
+    assert.equal(demos[0].target, "_blank");
+    assert.equal(demos[0].rel, "noopener noreferrer");
+    assert.ok(demos[0].class.includes("w-full") && demos[0].class.includes("bg-primary"));
+  }
+  assert.ok(tags(catalog, "a").some((link) => link.href.replace(/\/$/, "") === "/contato"), "institutional contact navigation preserved");
+  assert.equal(canonical(catalog), "https://landing-catalog.web.app/modelos/");
+  assert.ok(catalog.includes("Modelos de Landing Pages Personalizáveis | Estúdio Web"));
+  assert.ok(!fs.existsSync(path.join(output, "design-system")));
+});
+
+test("individual model exports carry SEO, accessible images, secure demo links and correct budget links", () => {
+  for (const model of models) {
+    const html = read(`modelos/${model.slug}/index.html`);
+    assert.equal(tags(html, "h1").length, 1);
+    const url = `https://landing-catalog.web.app/modelos/${model.slug}/`;
+    assert.equal(canonical(html), url);
+    assert.equal(metadata(html, "og:url"), url);
+    assert.equal(metadata(html, "og:title"), `${model.name} | Landing Page Personalizável | Estúdio Web`);
+    assert.equal(metadata(html, "og:image"), `https://landing-catalog.web.app/images/templates/${model.slug}/cover.webp`);
+    assert.ok(metadata(html, "description").includes(model.name));
+    assert.ok(!metadata(html, "robots")?.includes("noindex"));
+    assert.ok(tags(html, "a").some((link) => link.href === model.demo && link.target === "_blank" && link.rel === "noopener noreferrer"));
+    assert.ok(tags(html, "a").some((link) => {
+      const target = new URL(link.href, "https://landing-catalog.web.app");
+      return target.pathname.replace(/\/$/, "") === "/contato" && target.searchParams.get("modelo") === model.slug;
+    }));
+    for (const image of tags(html, "img")) assert.ok(image.alt);
+    assert.ok(html.includes("não são capturas reais"));
+    assert.equal(fs.statSync(path.join(output, `images/templates/${model.slug}/cover.webp`)).size, model.size);
+    for (const asset of ["cover.webp", "abstract.svg"]) {
+      const relative = `images/templates/${model.slug}/${asset}`;
+      assert.deepEqual(fs.readFileSync(path.join(output, relative)), fs.readFileSync(path.join("public", relative)));
+    }
+  }
+});
+
+test("old URLs are static link pages with canonical and noindex, not duplicate models or HTTP redirects", () => {
+  for (const model of models) {
+    const html = read(`modelos/${model.old}/index.html`);
+    assert.equal(canonical(html), `https://landing-catalog.web.app/modelos/${model.slug}/`);
+    assert.ok(metadata(html, "robots").includes("noindex"));
+    assert.ok(tags(html, "a").some((link) => link.href.replace(/\/$/, "") === `/modelos/${model.slug}`));
+    assert.ok(html.includes("Este modelo tem um novo endereço"));
+    assert.ok(!html.includes("Características</h2>"));
+  }
+});
+
+test("every exported HTML local asset and internal link resolves; old visual identities are absent", () => {
+  const htmlFiles = files(output).filter((filename) => filename.endsWith(".html"));
+  for (const filename of htmlFiles) {
+    const html = fs.readFileSync(filename, "utf8");
+    for (const match of html.matchAll(/(?:src|href)="(\/[^"#]*)"/g)) {
+      const url = new URL(match[1].replaceAll("&amp;", "&"), "https://landing-catalog.web.app");
+      const target = path.join(output, decodeURIComponent(url.pathname));
+      assert.ok((fs.existsSync(target) && fs.statSync(target).isFile()) || fs.existsSync(path.join(target, "index.html")), `${filename}: ${match[1]}`);
+    }
+    const publicText = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "").replace(/<style\b[^>]*>[\s\S]*?<\/style>/g, "").replace(/<[^>]*>/g, " ");
+    assert.ok(!/BemViver|FlowDesk|Saúde e Bem-estar|SaaS e Tecnologia|gestão de projetos|produtividade de equipes/i.test(publicText), filename);
+    assert.ok(!/images\/templates\/(?:flowdesk|bemviver)\//.test(html));
+  }
+  for (const old of ["flowdesk", "bemviver"]) assert.ok(!fs.existsSync(path.join(output, "images/templates", old)));
+  const home = read("index.html");
+  for (const model of models) assert.ok(!home.includes(model.name), "institutional Home remains separate");
+  assert.ok(files(path.join(output, "_next/static")).some((filename) => filename.endsWith(".css")));
+  assert.ok(files(path.join(output, "_next/static")).some((filename) => filename.endsWith(".js")));
+});

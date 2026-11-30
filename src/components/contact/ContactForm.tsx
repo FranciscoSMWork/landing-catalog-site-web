@@ -4,10 +4,10 @@ import { useState } from "react";
 import type { ChangeEvent, FocusEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/Button";
-import { templateServiceCategories } from "@/lib/templates";
+import { resolveTemplateSlug } from "@/lib/templates";
 import type { Template } from "@/types/template";
 
-type ContactModel = Pick<Template, "slug" | "name" | "category">;
+type ContactModel = Pick<Template, "slug" | "name">;
 
 type FieldName = "name" | "email" | "whatsapp" | "projectType" | "description";
 type FieldElement = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
@@ -28,7 +28,9 @@ const requiredMessages: Record<FieldName, string> = {
   description: "Descreva sua ideia para o projeto.",
 };
 
-function ContactFields({ initialService, model }: { initialService: string; model?: ContactModel }) {
+function ContactFields({ initialService, model, models }: { initialService: string; model?: ContactModel; models: ContactModel[] }) {
+  const [selectedSlug, setSelectedSlug] = useState(model?.slug ?? "");
+  const selectedModel = models.find((item) => item.slug === selectedSlug);
   const [errors, setErrors] = useState<Errors>({});
 
   function validate(field: FieldElement) {
@@ -65,7 +67,14 @@ function ContactFields({ initialService, model }: { initialService: string; mode
 
   return (
     <form onSubmit={(event) => event.preventDefault()} aria-label="Formulário de orçamento" aria-describedby="contact-unavailable" className="space-y-6">
-      {model && <p className="rounded-md border border-border bg-surface p-4 text-sm">Modelo escolhido: <strong className="font-medium">{model.name}</strong>. Você pode alterar o tipo de projeto abaixo.</p>}
+      {selectedModel && <p className="rounded-md border border-border bg-surface p-4 text-sm">Modelo escolhido: <strong className="font-medium">{selectedModel.name}</strong>. Você pode alterar o modelo e escolher o tipo de projeto abaixo.</p>}
+      <div>
+        <label htmlFor="contact-model" className="text-sm font-medium">Modelo visual (opcional)</label>
+        <select id="contact-model" name="model" className={fieldClass} value={selectedSlug} onChange={(event) => setSelectedSlug(event.currentTarget.value)}>
+          <option value="">Ainda não escolhi um modelo</option>
+          {models.map((item) => <option key={item.slug} value={item.slug}>{item.name}</option>)}
+        </select>
+      </div>
       <p className="text-sm text-muted-foreground">Os campos indicados como obrigatórios precisam ser preenchidos.</p>
       <div className="grid gap-6 md:grid-cols-2">
         <div>
@@ -110,7 +119,7 @@ export function ContactForm({ models = [] }: { models?: ContactModel[] }) {
   const service = searchParams.get("servico") ?? "";
   const initialService = ["profissionais", "empresas", "campanhas"].includes(service) ? service : "";
 
-  const model = models.find((item) => item.slug === searchParams.get("modelo"));
+  const model = models.find((item) => item.slug === resolveTemplateSlug(searchParams.get("modelo") ?? ""));
 
-  return <ContactFields key={`${model?.slug ?? ""}:${initialService}`} initialService={model ? templateServiceCategories[model.category] : initialService} model={model} />;
+  return <ContactFields key={`${model?.slug ?? ""}:${initialService}`} initialService={initialService} model={model} models={models} />;
 }

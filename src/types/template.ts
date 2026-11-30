@@ -1,4 +1,4 @@
-export type TemplateCategory = "profissionais" | "empresas" | "campanhas" | "saas" | "produtos";
+export type TemplateCategory = "minimalista" | "moderno";
 
 export interface Template {
   id: string;

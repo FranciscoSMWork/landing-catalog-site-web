@@ -1,21 +1,25 @@
 import type { Template, TemplateCategory } from "@/types/template";
 
 export const templateCategoryLabels: Record<TemplateCategory, string> = {
-  profissionais: "Profissionais",
-  empresas: "Empresas",
-  campanhas: "Campanhas e vendas",
-  saas: "SaaS e Tecnologia",
-  produtos: "Produtos, Saúde e Bem-estar",
+  minimalista: "Elegante e minimalista",
+  moderno: "Dinâmico e sofisticado",
 };
 
-// Categorias de catálogo podem ser mais específicas que os serviços contratáveis.
-export const templateServiceCategories: Record<TemplateCategory, "profissionais" | "empresas" | "campanhas"> = {
-  profissionais: "profissionais",
-  empresas: "empresas",
-  campanhas: "campanhas",
-  saas: "empresas",
-  produtos: "campanhas",
+// Compatibilidade centralizada; aliases não são novos registros comerciais.
+export const templateSlugAliases: Readonly<Record<string, string>> = {
+  bemviver: "essencial",
+  flowdesk: "moderno",
 };
+
+export function resolveTemplateSlug(slug: string): string {
+  return Object.hasOwn(templateSlugAliases, slug) ? templateSlugAliases[slug] : slug;
+}
+
+export function getTemplateAliases(templates: readonly Template[]): string[] {
+  return Object.keys(templateSlugAliases).filter((alias) =>
+    getTemplateBySlug(templates, alias) !== undefined,
+  );
+}
 
 export function getActiveTemplates(templates: readonly Template[]): Template[] {
   return templates.filter((template) => template.active);
@@ -28,7 +32,7 @@ export function filterTemplatesByCategory<T extends { category: TemplateCategory
 }
 
 export function getTemplateBySlug(templates: readonly Template[], slug: string): Template | undefined {
-  return getActiveTemplates(templates).find((template) => template.slug === slug);
+  return getActiveTemplates(templates).find((template) => template.slug === resolveTemplateSlug(slug));
 }
 
 export function getTemplateSlugs(templates: readonly Template[]): string[] {
