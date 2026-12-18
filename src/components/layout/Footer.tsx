@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { contact, contactLinks } from "@/data/contact";
+import { aboutMeUrl } from "@/data/links";
 
 const linkClass = "inline-flex min-h-11 items-center transition-colors hover:text-primary hover:underline";
 
@@ -22,6 +23,7 @@ export function Footer() {
           <Link href="/modelos" className={linkClass}>Modelos</Link>
           <Link href="/como-funciona" className={linkClass}>Como funciona</Link>
           <Link href="/contato" className={linkClass}>Contato</Link>
+          <a href={aboutMeUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>Sobre mim<span className="sr-only"> (abre em nova aba)</span></a>
         </nav>
       </Container>
     </footer>
