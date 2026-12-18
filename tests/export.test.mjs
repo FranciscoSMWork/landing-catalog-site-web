@@ -85,7 +85,10 @@ test("individual model exports carry SEO, accessible images, secure demo links a
 test("contact export is the static shell with Suspense fallback; interactivity is covered only by simulated tests", () => {
   const html = read("contato/index.html");
   assert.ok(html.includes("Carregando formulário"));
-  assert.ok(html.includes("O envio pelo formulário estará disponível em breve."));
+  assert.ok(!html.includes("estará disponível em breve"));
+  assert.ok(html.includes('href="mailto:franciscosmwork@outlook.com"'), "direct e-mail link");
+  assert.ok(html.includes('href="https://wa.me/5551997465222"'), "direct WhatsApp link");
+  assert.ok(html.includes('href="tel:+5551997465222"'), "direct phone link");
   // The active models reach the client form through serialized props.
   for (const model of models) assert.ok(html.includes(model.name), model.name);
 });

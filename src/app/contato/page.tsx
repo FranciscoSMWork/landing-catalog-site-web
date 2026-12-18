@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { templates } from "@/data/templates";
 import { getActiveTemplates } from "@/lib/templates";
+import { ContactChannels } from "@/components/contact/ContactChannels";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { Badge } from "@/components/ui/Badge";
 import { Container } from "@/components/ui/Container";
@@ -20,8 +21,10 @@ export default function ContactPage() {
         <Container variant="narrow">
           <Badge>ENTRE EM CONTATO</Badge>
           <Heading id="contact-title" className="mt-6 text-balance">Vamos conversar sobre seu projeto?</Heading>
-          <p className="mt-6 text-muted-foreground sm:text-lg">Conte-nos um pouco sobre sua ideia e entraremos em contato para entender suas necessidades.</p>
-          <p className="mt-4 text-sm text-muted-foreground">O envio pelo formulário estará disponível em breve.</p>
+          <p className="mt-6 text-muted-foreground sm:text-lg">Fale direto comigo pelo WhatsApp ou e-mail, ou preencha o formulário abaixo e envie sua ideia com a mensagem já pronta.</p>
+          <div className="mt-8">
+            <ContactChannels />
+          </div>
         </Container>
       </Section>
       <Section aria-labelledby="form-title" className="border-t border-border">
@@ -31,7 +34,7 @@ export default function ContactPage() {
             <Suspense fallback={<p role="status" className="text-muted-foreground">Carregando formulário…</p>}>
               <ContactForm models={getActiveTemplates(templates).map(({ slug, name }) => ({ slug, name }))} />
             </Suspense>
-            <noscript>Ative o JavaScript para visualizar o formulário. O envio estará disponível em breve.</noscript>
+            <noscript>Ative o JavaScript para usar o formulário, ou fale direto pelos contatos acima.</noscript>
           </div>
         </Container>
       </Section>

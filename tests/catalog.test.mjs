@@ -209,7 +209,7 @@ test("contact resolves new/old query parameters without assigning a service from
     const options = fields.filter((n) => n.type === "option" && n.props.value !== "" && expected.some((m) => m.slug === n.props.value));
     assert.deepEqual(options.map((n) => [n.props.value, n.props.children]), expected.map((m) => [m.slug, m.name]));
     assert.ok(fields.some((n) => n.type === "p" && React.Children.toArray(n.props.children).some((c) => c?.props?.children === name)), "chosen model summary");
-    assert.ok(fields.some((n) => n.props.type === "submit" && n.props.disabled));
+    assert.deepEqual(fields.filter((n) => n.props.type === "submit").map((n) => [n.props.value, Boolean(n.props.disabled)]), [["whatsapp", false], ["email", false]]);
     assert.equal(fields.find((n) => n.props.name === "projectType").props.defaultValue, "");
   }
   for (const parameter of ["", "modelo=invalid", "modelo=constructor", "modelo=Impacto", "modelo=impacto-dark"]) {
@@ -226,7 +226,7 @@ test("contact resolves new/old query parameters without assigning a service from
   assert.notEqual(form("modelo=impacto").element.key, form("modelo=moderno").element.key);
 });
 
-test("model can be changed and cleared manually; service is independent and submit prevented", () => {
+test("model can be changed and cleared manually; service is independent and submit sends a prefilled WhatsApp or e-mail message", () => {
   const { render } = form("modelo=essencial&servico=empresas");
   let fields = render();
   fields.find((n) => n.props.id === "contact-model").props.onChange({ currentTarget: { value: "moderno" } });
@@ -242,8 +242,34 @@ test("model can be changed and cleared manually; service is independent and subm
   fields.find((n) => n.props.id === "contact-model").props.onChange({ currentTarget: { value: "" } });
   assert.equal(render().find((n) => n.props.id === "contact-model").props.value, "");
   let prevented = false;
-  fields.find((n) => n.type === "form").props.onSubmit({ preventDefault: () => { prevented = true; } });
+  const opened = [];
+  globalThis.window = { open: (...args) => opened.push(args), location: { href: "" } };
+  const field = (name, value, valid = true) => ({ name, value, required: name !== "whatsapp", validity: { typeMismatch: false }, checkValidity: () => valid, focus() { this.focused = true; } });
+  const submit = (values, channel, invalid = []) => {
+    const elements = Object.fromEntries(Object.entries(values).map(([name, value]) => [name, field(name, value, !invalid.includes(name))]));
+    render().find((n) => n.type === "form").props.onSubmit({
+      preventDefault: () => { prevented = true; },
+      currentTarget: { elements: { namedItem: (name) => elements[name] ?? null } },
+      nativeEvent: { submitter: { value: channel } },
+    });
+    return elements;
+  };
+  const values = { name: "Ana", email: "ana@exemplo.com", whatsapp: "", projectType: "empresas", description: "Site para minha clínica" };
+  const invalid = submit({ ...values, name: "" }, "whatsapp", ["name"]);
   assert.ok(prevented);
+  assert.equal(opened.length, 0, "invalid form does not send");
+  assert.ok(invalid.name.focused, "first invalid field receives focus");
+  submit(values, "whatsapp");
+  assert.equal(opened.length, 1);
+  const url = new URL(opened[0][0]);
+  assert.equal(url.origin + url.pathname, "https://wa.me/5551997465222");
+  const text = url.searchParams.get("text");
+  assert.ok(text.includes("Nome: Ana") && text.includes("Tipo de projeto: Site empresarial") && text.includes("Site para minha clínica"));
+  assert.ok(!text.includes("WhatsApp:"), "empty optional field is omitted");
+  submit(values, "email");
+  assert.ok(globalThis.window.location.href.startsWith("mailto:franciscosmwork@outlook.com?subject="));
+  assert.ok(decodeURIComponent(globalThis.window.location.href).includes("E-mail: ana@exemplo.com"));
+  delete globalThis.window;
 });
 
 test("static routes, canonical, OG and compatibility pages work without duplicated commercial content", async () => {
