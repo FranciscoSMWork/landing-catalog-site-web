@@ -10,7 +10,7 @@ npm run dev
 
 A aplicação fica em `src/app`. Os componentes reutilizáveis estão em
 `src/components`, as tipagens em `src/types` e os dados em `src/data`.
-O catálogo apresenta Modelo 01 — Essencial e Modelo 02 — Moderno, estruturas de landing pages personalizáveis para diferentes marcas, produtos, serviços e campanhas. A escolha considera design, organização das seções e preferências de apresentação.
+O catálogo apresenta Modelo 01 — Essencial, Modelo 02 — Moderno e Modelo 03 — Impacto, estruturas de landing pages personalizáveis para diferentes marcas, produtos, serviços e campanhas. A escolha considera design, organização das seções e preferências de apresentação.
 
 ## Validação
 
@@ -149,6 +149,7 @@ desabilitado mesmo com dados válidos. Conferir também as larguras de 375, 768,
 | --- | --- | --- | --- |
 | Modelo 01 — Essencial | Elegante e minimalista; estrutura direta, benefícios, características, etapas e depoimentos demonstrativos | `/modelos/essencial/` · `/contato?modelo=essencial` | https://landing-wellness-demo.web.app |
 | Modelo 02 — Moderno | Dinâmico e sofisticado; estrutura abrangente, diferenciais, etapas e comparação de opções comerciais | `/modelos/moderno/` · `/contato?modelo=moderno` | https://landing-saas-demo.web.app |
+| Modelo 03 — Impacto | Dark Premium; composições assimétricas, Bento Grid, vitrine visual e etapas | `/modelos/impacto/` · `/contato?modelo=impacto` | https://landing-impacto-demo.web.app |
 
 Cada modelo pode ser adaptado a diferentes segmentos. Textos, logotipo, imagens,
 cores, benefícios, depoimentos reais autorizados, FAQ, CTAs e canais de contato
@@ -158,15 +159,15 @@ de contratação da landing page. O catálogo não é um editor automático de s
 
 ### Arquitetura, categorias e ordenação
 
-`src/data/templates.ts` é a fonte única dos dois registros ativos. A ordem do
-array determina a ordem comercial 01 → 02, sem ordenação alfabética. IDs internos
+`src/data/templates.ts` é a fonte única dos três registros ativos. A ordem do
+array determina a ordem comercial 01 → 02 → 03, sem ordenação alfabética. IDs internos
 históricos permanecem estáveis para evitar mudanças desnecessárias; não são nomes
 comerciais. `src/types/template.ts` define a tipagem e os campos opcionais para
 conteúdo completo, avisos comerciais e descrição SEO.
 
-As categorias agora representam estilo: `minimalista` e `moderno`, com rótulos em
-`src/lib/templates.ts`. Não representam segmentos ou restrições de uso. Os filtros
-visíveis foram retirados porque há apenas dois modelos: `/modelos` renderiza o
+As categorias agora representam estilo: `minimalista`, `moderno` e `dark`
+(rótulo “Dark Premium”), com rótulos em `src/lib/templates.ts`. Não representam
+segmentos ou restrições de uso. Os filtros visíveis continuam retirados: `/modelos` renderiza o
 `TemplateGrid` diretamente no servidor, sem montar `TemplateFilters` e sem estado
 oculto. O componente de filtros e o helper `filterTemplatesByCategory` permanecem
 disponíveis e testados para uma eventual reativação. Não há busca textual.
@@ -194,7 +195,8 @@ Twitter Card ou dados estruturados de produtos neste projeto; não foram criados
 
 ### Contato independente da finalidade comercial
 
-`/contato?modelo=essencial` e `/contato?modelo=moderno` selecionam o modelo visual.
+`/contato?modelo=essencial`, `/contato?modelo=moderno` e `/contato?modelo=impacto`
+selecionam o modelo visual. As opções do select vêm dos modelos ativos.
 Os parâmetros antigos continuam aceitos, exibindo os nomes atuais. Valores
 inválidos ou ausentes não selecionam um modelo como fallback.
 
@@ -219,6 +221,8 @@ leitura sob `VendaProduto/ChatGpt/`:
 | `public/images/templates/essencial/abstract.svg` | `1-landing-product-wellness/public/images/essencial-abstract.svg` | viewBox 800 × 800 | 1.683 |
 | `public/images/templates/moderno/cover.webp` | `2-landing-template-saas/public/images/modelo-02-catalogo.webp` | 1200 × 630 | 34.914 |
 | `public/images/templates/moderno/abstract.svg` | `2-landing-template-saas/public/images/modelo-02-abstrato.svg` | viewBox 1000 × 720 | 3.101 |
+| `public/images/templates/impacto/cover.webp` | `3-landing-template-impacto/public/images/modelo-03-catalogo.webp` | 1200 × 630 | 18.740 |
+| `public/images/templates/impacto/abstract.svg` | `3-landing-template-impacto/public/images/escultura-impacto.svg` | viewBox 720 × 720 | 2.844 |
 
 As capas são **composições demonstrativas**, não capturas reais das páginas.
 Os SVGs são composições abstratas originais, sem interfaces de software ou
@@ -244,7 +248,7 @@ páginas de compatibilidade, que apontam para as páginas atuais.
 
 Modelos inativos ficam fora da listagem, do contato e dos slugs gerados, inclusive
 aliases. O marcador técnico `__empty__` mantém o tratamento existente para um
-catálogo vazio e não é um modelo comercial. O Modelo 03 não foi cadastrado.
+catálogo vazio e não é um modelo comercial. O Modelo 03 — Impacto não tem alias.
 
 ### Validação e conferência manual
 
@@ -264,12 +268,16 @@ exercita dados, aliases, filtros preservados, componentes, metadados e contato c
 hooks simulados. Não é um teste de hidratação. `export.test.mjs` audita os arquivos
 reais de `out/`, imagens, links, SEO e páginas de compatibilidade, após o build.
 
-Conferir `/modelos`, `/modelos/essencial/`, `/modelos/moderno/`, as duas rotas
+Os testes também podem ser executados juntos com `node --test tests/*.test.mjs`
+(o Node 24 não aceita o diretório `tests/` como argumento). As duas suítes
+também rodam no CI/CD, conforme a seção de build e Firebase Hosting abaixo.
+
+Conferir `/modelos`, `/modelos/essencial/`, `/modelos/moderno/`, `/modelos/impacto/`, as duas rotas
 históricas e os contatos com parâmetros novos, antigos, ausentes e inválidos.
 Em navegador, revisar 320, 375, 768, 1024 e 1440 px: grid, alinhamento de botões,
 legibilidade, galeria, imagens, overflow, header/footer, menu quando aplicável,
 foco/teclado, mudança manual dos selects e console sem erros de hidratação.
-Abrir ambas as demonstrações em nova aba e verificar os links de orçamento.
+Abrir as três demonstrações em nova aba e verificar os links de orçamento.
 Testar os links das páginas antigas também com JavaScript desabilitado.
 
 ## Build de produção e Firebase Hosting
@@ -300,12 +308,23 @@ npm ci
 npm run lint
 npx next typegen
 npx tsc --noEmit
+node --test tests/catalog.test.mjs
 npm run build
 npm run check:export
+node --test tests/export.test.mjs
 ```
 
+Os dois workflows (`firebase-hosting-merge.yml` e
+`firebase-hosting-pull-request.yml`, Node 22) executam exatamente essa sequência:
+`catalog.test.mjs` antes do build e `export.test.mjs` após o build e o
+`check:export`. Qualquer falha interrompe o job antes da ação do Firebase, sem
+publicação nem preview.
+
 `check:export` falha se faltar ou estiver vazio qualquer HTML obrigatório
-(`index`, `404`, `servicos`, `modelos`, `como-funciona`, `contato`), se faltarem
+(`index`, `404`, `servicos`, `modelos`, `como-funciona`, `contato`, as páginas
+`modelos/essencial`, `moderno`, `impacto` e os aliases `bemviver` e `flowdesk`),
+se faltar ou divergir de `public/` a capa ou o SVG de algum modelo, se o canonical
+ou o `noindex` das páginas de modelos e aliases estiver incorreto, se faltarem
 assets referenciados, CSS/JS, utilitários do design system ou se `@theme` não
 estiver processado. Também impede a presença da rota de demonstração no build
 comercial. Os dois workflows executam essa checagem **antes** da ação Firebase.
@@ -399,3 +418,20 @@ suítes e neste README, além dos artefatos gerados de build/cache. A criação 
 socket local continua bloqueada (`Operation not permitted`); a conferência visual
 e funcional em navegador permanece pendente. Nenhum commit, push ou deploy foi
 realizado. As alterações locais preexistentes da Etapa 9.5 foram preservadas.
+
+
+## Integração do Modelo 03 — Impacto — Etapa 10.7
+
+Cadastro `impacto` (ID e slug), categoria `dark` com rótulo “Dark Premium”,
+demonstração em https://landing-impacto-demo.web.app, capa e SVG abstrato em
+`public/images/templates/impacto/`, copiados sem alteração do projeto de origem.
+Não há alias: `bemviver` e `flowdesk` continuam como as únicas páginas de
+compatibilidade. Rotas, metadados, catálogo e contato usam a mesma estrutura
+genérica dos modelos anteriores, sem componentes ou condições específicas.
+
+Validação local: lint, `next typegen`, TypeScript, dez testes de dados/componentes,
+build Webpack (13 páginas), cinco testes de exportação e `check:export` aprovados.
+Os arquivos de `out/` também foram servidos por HTTP local (rotas 200, slug
+desconhecido 404). Os testes do formulário simulam hooks; não comprovam
+hidratação. A interatividade do contato foi conferida manualmente em navegador
+pelo desenvolvedor.

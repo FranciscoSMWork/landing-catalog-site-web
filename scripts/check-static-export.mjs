@@ -9,7 +9,19 @@ const requiredHTML = [
   "modelos/index.html",
   "como-funciona/index.html",
   "contato/index.html",
+  "modelos/essencial/index.html",
+  "modelos/moderno/index.html",
+  "modelos/impacto/index.html",
+  "modelos/bemviver/index.html",
+  "modelos/flowdesk/index.html",
 ];
+// Páginas comerciais (canonical próprio, indexáveis) e aliases históricos (noindex).
+const commercialSlugs = ["essencial", "moderno", "impacto"];
+const aliasTargets = { bemviver: "essencial", flowdesk: "moderno" };
+const requiredAssets = commercialSlugs.flatMap((slug) => [
+  `images/templates/${slug}/cover.webp`,
+  `images/templates/${slug}/abstract.svg`,
+]);
 
 function assert(condition, message) {
   if (!condition) throw new Error(`Exportação estática inválida: ${message}`);
@@ -38,6 +50,27 @@ for (const relative of requiredHTML) {
   }
   console.log(`OK ${file} (${statSync(file).size} bytes)`);
 }
+
+for (const relative of requiredAssets) {
+  const file = join(output, relative);
+  assert(nonEmptyFile(file), `${file} ausente ou vazio`);
+  assert(readFileSync(file).equals(readFileSync(join("public", relative))), `${file} difere de public/${relative}`);
+}
+console.log(`OK ${requiredAssets.length} recursos gráficos dos modelos.`);
+
+const canonicalOf = (html) => html.match(/<link[^>]*rel="canonical"[^>]*href="([^"]+)"/)?.[1];
+const hasNoindex = (html) => /<meta[^>]*name="robots"[^>]*content="[^"]*noindex/.test(html);
+for (const slug of commercialSlugs) {
+  const html = readFileSync(join(output, "modelos", slug, "index.html"), "utf8");
+  assert(canonicalOf(html) === `https://landing-catalog.web.app/modelos/${slug}/`, `canonical incorreto em modelos/${slug}`);
+  assert(!hasNoindex(html), `modelos/${slug} não deve ter noindex`);
+}
+for (const [alias, slug] of Object.entries(aliasTargets)) {
+  const html = readFileSync(join(output, "modelos", alias, "index.html"), "utf8");
+  assert(canonicalOf(html) === `https://landing-catalog.web.app/modelos/${slug}/`, `canonical incorreto em modelos/${alias}`);
+  assert(hasNoindex(html), `modelos/${alias} deve ter noindex`);
+}
+console.log("OK canonical e noindex das páginas de modelos e aliases.");
 
 const assets = filesIn(join(output, "_next", "static"));
 const cssFiles = assets.filter((file) => file.endsWith(".css") && nonEmptyFile(file));

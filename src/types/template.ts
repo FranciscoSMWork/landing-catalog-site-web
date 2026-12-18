@@ -1,4 +1,4 @@
-export type TemplateCategory = "minimalista" | "moderno";
+export type TemplateCategory = "minimalista" | "moderno" | "dark";
 
 export interface Template {
   id: string;

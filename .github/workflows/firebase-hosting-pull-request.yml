@@ -20,6 +20,8 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npx next typegen && npx tsc --noEmit
+      - name: Run catalog tests
+        run: node --test tests/catalog.test.mjs
       - run: npm run build
         env:
           INCLUDE_DESIGN_SYSTEM: "false"
@@ -27,6 +29,8 @@ jobs:
         run: npm run check:export
         env:
           INCLUDE_DESIGN_SYSTEM: "false"
+      - name: Run static export tests
+        run: node --test tests/export.test.mjs
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 720" width="720" height="720">
+<defs>
+ <linearGradient id="ribbon" x1=".05" y1=".1" x2=".92" y2=".86" gradientUnits="objectBoundingBox"><stop stop-color="#f0eaff"/><stop offset=".12" stop-color="#b49ce7"/><stop offset=".3" stop-color="#5e4587"/><stop offset=".48" stop-color="#c2a9f1"/><stop offset=".62" stop-color="#483461"/><stop offset=".8" stop-color="#9278c6"/><stop offset="1" stop-color="#ddd1f8"/></linearGradient>
+ <linearGradient id="ribbon2" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#292035"/><stop offset=".2" stop-color="#8e73bb"/><stop offset=".4" stop-color="#e7dcfa"/><stop offset=".56" stop-color="#594375"/><stop offset=".76" stop-color="#b39bd8"/><stop offset="1" stop-color="#40304e"/></linearGradient>
+ <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6efff" stop-opacity=".8"/><stop offset=".5" stop-color="#cfb9f4" stop-opacity=".05"/><stop offset="1" stop-color="#dfccff" stop-opacity=".45"/></linearGradient>
+ <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="19"/></filter>
+ <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+</defs>
+<ellipse cx="369" cy="574" rx="195" ry="39" fill="#100b1b" opacity=".75" filter="url(#shadow)"/>
+<!-- Uma fita larga em laço, com sobreposição para sugerir profundidade. -->
+<path d="M196 494C114 416 134 301 215 245c79-54 181-47 241-106 34-34 49-63 54-82 53 57 70 151 32 219-43 77-142 107-232 143-50 20-88 45-114 75Z" fill="url(#ribbon2)" stroke="#a889d0" stroke-opacity=".34" stroke-width="2"/>
+<path d="M202 479c-36-58-20-140 43-183 56-38 142-50 214-101" fill="none" stroke="#f2e5ff" stroke-opacity=".23" stroke-width="3"/>
+<path d="M510 57c-4 58-23 105-51 138" fill="none" stroke="#f6eaff" stroke-opacity=".55" stroke-width="2"/>
+<path d="M159 199c39-49 110-76 173-62 93 21 158 121 217 219 31 52 70 97 104 105-27 68-88 117-159 118-94 2-151-73-198-146-56-87-92-167-137-234Z" fill="url(#ribbon)" stroke="#d0b9f2" stroke-opacity=".44" stroke-width="2"/>
+<path d="M164 199c49 12 91 56 132 116 62 91 112 213 196 235 61 16 111-17 145-65" fill="none" stroke="url(#edge)" stroke-width="3"/>
+<path d="M210 169c61-34 125-12 174 30 57 49 100 117 142 185" fill="none" stroke="#f8f2ff" stroke-opacity=".28" stroke-width="8" filter="url(#soft)"/>
+<path d="M196 494c43-66 94-98 154-121 55-21 107-42 150-70 21 32 39 63 59 90-40 37-92 57-142 76-96 36-157 76-184 139-32-28-45-73-37-114Z" fill="url(#ribbon2)" stroke="#c8acec" stroke-opacity=".38" stroke-width="2"/>
+<path d="M234 594c34-69 99-103 184-135 47-18 94-37 132-70" fill="none" stroke="#f6ebff" stroke-opacity=".4" stroke-width="2"/>
+<path d="M203 495c28-35 64-63 108-84" fill="none" stroke="#f9f2ff" stroke-opacity=".45" stroke-width="3"/>
+</svg>

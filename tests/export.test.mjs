@@ -11,17 +11,31 @@ const tags = (html, name) => [...html.matchAll(new RegExp(`<${name}\\b[^>]*>`, "
 const metadata = (html, key) => tags(html, "meta").find((tag) => tag.name === key || tag.property === key)?.content;
 const canonical = (html) => tags(html, "link").find((tag) => tag.rel === "canonical")?.href;
 const models = [
-  { slug: "essencial", old: "bemviver", name: "Modelo 01 — Essencial", demo: "https://landing-wellness-demo.web.app", size: 28784 },
-  { slug: "moderno", old: "flowdesk", name: "Modelo 02 — Moderno", demo: "https://landing-saas-demo.web.app", size: 34914 },
+  { slug: "essencial", old: "bemviver", name: "Modelo 01 — Essencial", demo: "https://landing-wellness-demo.web.app", size: 28784,
+    description: "Conheça o Modelo 01 — Essencial, uma landing page elegante, objetiva e responsiva, personalizável para diferentes marcas, produtos e serviços." },
+  { slug: "moderno", old: "flowdesk", name: "Modelo 02 — Moderno", demo: "https://landing-saas-demo.web.app", size: 34914,
+    description: "Conheça o Modelo 02 — Moderno, uma landing page sofisticada e responsiva, com apresentação de diferenciais e opções comerciais personalizáveis." },
+  { slug: "impacto", name: "Modelo 03 — Impacto", demo: "https://landing-impacto-demo.web.app", size: 18740,
+    description: "Conheça o Modelo 03 — Impacto, uma landing page responsiva e personalizável, com identidade Dark Premium e presença visual marcante." },
 ];
+const aliases = models.filter((model) => model.old);
 
-test("all commercial and compatibility HTML files exist and catalog has only two cards in numeric order", () => {
-  for (const route of ["", "contato", "modelos", ...models.flatMap((m) => [`modelos/${m.slug}`, `modelos/${m.old}`])]) {
+test("all commercial and compatibility HTML files exist and catalog has exactly three cards in numeric order", () => {
+  for (const route of ["", "servicos", "como-funciona", "contato", "modelos", ...models.map((m) => `modelos/${m.slug}`), ...aliases.map((m) => `modelos/${m.old}`)]) {
     assert.ok(read(path.join(route, "index.html")).includes("<html"));
   }
+  assert.ok(read("404.html").includes("<html"));
+  const routeDirectories = fs.readdirSync(path.join(output, "modelos"), { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && fs.existsSync(path.join(output, "modelos", entry.name, "index.html")))
+    .map((entry) => entry.name).sort();
+  assert.deepEqual(routeDirectories, ["bemviver", "essencial", "flowdesk", "impacto", "moderno"], "no unexpected model routes");
   const catalog = read("modelos/index.html");
-  assert.ok(catalog.indexOf(models[0].name) < catalog.indexOf(models[1].name));
-  assert.equal(tags(catalog, "h3").length, 2);
+  const positions = models.map((model) => catalog.indexOf(model.name));
+  assert.ok(positions.every((position) => position >= 0));
+  assert.deepEqual(positions, [...positions].sort((a, b) => a - b));
+  assert.equal(tags(catalog, "h3").length, 3);
+  const visibleCatalog = catalog.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
+  assert.equal((visibleCatalog.match(/Ver demonstração/g) || []).length, 3);
   assert.ok(!catalog.includes("Filtrar modelos por categoria") && !catalog.includes("aria-pressed"));
   assert.ok(!catalog.includes("Conhecer modelo"));
   for (const model of models) {
@@ -47,7 +61,9 @@ test("individual model exports carry SEO, accessible images, secure demo links a
     assert.equal(metadata(html, "og:url"), url);
     assert.equal(metadata(html, "og:title"), `${model.name} | Landing Page Personalizável | Estúdio Web`);
     assert.equal(metadata(html, "og:image"), `https://landing-catalog.web.app/images/templates/${model.slug}/cover.webp`);
-    assert.ok(metadata(html, "description").includes(model.name));
+    assert.ok(html.includes(`<title>${model.name} | Landing Page Personalizável | Estúdio Web</title>`));
+    assert.equal(metadata(html, "description"), model.description);
+    assert.equal(metadata(html, "og:description"), model.description);
     assert.ok(!metadata(html, "robots")?.includes("noindex"));
     assert.ok(tags(html, "a").some((link) => link.href === model.demo && link.target === "_blank" && link.rel === "noopener noreferrer"));
     assert.ok(tags(html, "a").some((link) => {
@@ -59,13 +75,24 @@ test("individual model exports carry SEO, accessible images, secure demo links a
     assert.equal(fs.statSync(path.join(output, `images/templates/${model.slug}/cover.webp`)).size, model.size);
     for (const asset of ["cover.webp", "abstract.svg"]) {
       const relative = `images/templates/${model.slug}/${asset}`;
+      assert.ok(fs.statSync(path.join(output, relative)).size > 0);
       assert.deepEqual(fs.readFileSync(path.join(output, relative)), fs.readFileSync(path.join("public", relative)));
+      assert.ok(tags(html, "img").some((image) => image.src === `/${relative}`), `${model.slug} page uses ${relative}`);
     }
   }
 });
 
+test("contact export is the static shell with Suspense fallback; interactivity is covered only by simulated tests", () => {
+  const html = read("contato/index.html");
+  assert.ok(html.includes("Carregando formulário"));
+  assert.ok(html.includes("O envio pelo formulário estará disponível em breve."));
+  // The active models reach the client form through serialized props.
+  for (const model of models) assert.ok(html.includes(model.name), model.name);
+});
+
 test("old URLs are static link pages with canonical and noindex, not duplicate models or HTTP redirects", () => {
-  for (const model of models) {
+  assert.deepEqual(aliases.map((model) => model.old), ["bemviver", "flowdesk"]);
+  for (const model of aliases) {
     const html = read(`modelos/${model.old}/index.html`);
     assert.equal(canonical(html), `https://landing-catalog.web.app/modelos/${model.slug}/`);
     assert.ok(metadata(html, "robots").includes("noindex"));
