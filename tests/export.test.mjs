@@ -127,7 +127,7 @@ test("every exported HTML local asset and internal link resolves; old visual ide
 
 test("header and footer link to the external Sobre mim landing page in a new tab", () => {
   for (const page of ["index.html", "contato/index.html"]) {
-    const links = tags(read(page), "a").filter((link) => link.href === "https://francisco-sobre-mim.web.app/");
+    const links = tags(read(page), "a").filter((link) => link.href === "https://franciscomaier-dev.web.app/");
     assert.equal(links.length, 2, page);
     for (const link of links) {
       assert.equal(link.target, "_blank");
