@@ -124,3 +124,14 @@ test("every exported HTML local asset and internal link resolves; old visual ide
   assert.ok(files(path.join(output, "_next/static")).some((filename) => filename.endsWith(".css")));
   assert.ok(files(path.join(output, "_next/static")).some((filename) => filename.endsWith(".js")));
 });
+
+test("header and footer link to the external Sobre mim landing page in a new tab", () => {
+  for (const page of ["index.html", "contato/index.html"]) {
+    const links = tags(read(page), "a").filter((link) => link.href === "https://francisco-sobre-mim.web.app/");
+    assert.equal(links.length, 2, page);
+    for (const link of links) {
+      assert.equal(link.target, "_blank");
+      assert.equal(link.rel, "noopener noreferrer");
+    }
+  }
+});
