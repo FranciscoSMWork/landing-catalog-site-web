@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
+import { contact, contactLinks } from "@/data/contact";
 
 const linkClass = "inline-flex min-h-11 items-center transition-colors hover:text-primary hover:underline";
 
@@ -11,6 +12,10 @@ export function Footer() {
         <div>
           <Link href="/" className="inline-flex min-h-11 items-center font-medium text-foreground transition-colors hover:text-primary">Estúdio Web</Link>
           <p className="text-xs">© {year} Estúdio Web.</p>
+          <div className="mt-2 flex flex-wrap gap-x-5">
+            <a href={contactLinks.email} className={linkClass}>{contact.email}</a>
+            <a href={contactLinks.whatsapp} target="_blank" rel="noopener noreferrer" className={linkClass}>WhatsApp {contact.phoneDisplay}</a>
+          </div>
         </div>
         <nav aria-label="Links institucionais" className="flex flex-wrap gap-x-5 gap-y-1">
           <Link href="/servicos" className={linkClass}>Serviços</Link>

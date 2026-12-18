@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { buttonStyles } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { contactLinks } from "@/data/contact";
 import { Heading } from "@/components/ui/Heading";
 import { Section } from "@/components/ui/Section";
 
@@ -18,9 +19,14 @@ export function ContactCTASection() {
             <p className="mt-6 max-w-2xl text-primary-foreground/80">
               Conte-nos sobre sua ideia e descubra como podemos transformá-la em um site profissional.
             </p>
-            <Link href="/contato" className={buttonStyles({ size: "lg", className: "mt-8 w-full sm:w-auto" })}>
-              Solicitar orçamento
-            </Link>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Link href="/contato" className={buttonStyles({ size: "lg", className: "w-full sm:w-auto" })}>
+                Solicitar orçamento
+              </Link>
+              <a href={contactLinks.whatsapp} target="_blank" rel="noopener noreferrer" className={buttonStyles({ variant: "secondary", size: "lg", className: "w-full sm:w-auto" })}>
+                Chamar no WhatsApp
+              </a>
+            </div>
           </div>
         </div>
       </Container>

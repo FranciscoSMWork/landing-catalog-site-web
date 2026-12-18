@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import type { ChangeEvent, FocusEvent } from "react";
+import type { ChangeEvent, FocusEvent, FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/Button";
+import { emailUrl, whatsappUrl } from "@/data/contact";
 import { resolveTemplateSlug } from "@/lib/templates";
 import type { Template } from "@/types/template";
 
@@ -20,6 +21,24 @@ const projectOptions = [
   { value: "indefinido", label: "Ainda não sei" },
 ];
 const fieldClass = "mt-2 block min-h-12 w-full min-w-0 rounded-md border border-control-border bg-background px-3 py-3 text-base text-foreground aria-invalid:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
+const fieldNames: FieldName[] = ["name", "email", "whatsapp", "projectType", "description"];
+
+export function buildContactMessage(data: { name: string; email: string; whatsapp: string; projectType: string; description: string; model?: string }) {
+  const projectLabel = projectOptions.find((option) => option.value === data.projectType)?.label ?? data.projectType;
+  return [
+    "Olá, Francisco! Gostaria de solicitar um orçamento.",
+    "",
+    `Nome: ${data.name}`,
+    `E-mail: ${data.email}`,
+    data.whatsapp ? `WhatsApp: ${data.whatsapp}` : undefined,
+    `Tipo de projeto: ${projectLabel}`,
+    data.model ? `Modelo visual: ${data.model}` : undefined,
+    "",
+    "Sobre o projeto:",
+    data.description,
+  ].filter((line) => typeof line === "string").join("\n");
+}
+
 const requiredMessages: Record<FieldName, string> = {
   name: "Informe seu nome.",
   email: "Informe seu e-mail.",
@@ -65,8 +84,28 @@ function ContactFields({ initialService, model, models }: { initialService: stri
     return <p id={`contact-${name}-error`} aria-live="polite" className="mt-2 text-sm font-medium">{errors[name]}</p>;
   }
 
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const fields = fieldNames.map((name) => form.elements.namedItem(name) as FieldElement | null).filter((field): field is FieldElement => Boolean(field));
+    fields.forEach(validate);
+    const firstInvalid = fields.find((field) => !field.checkValidity());
+    if (firstInvalid) {
+      firstInvalid.focus();
+      return;
+    }
+    const value = (name: FieldName) => fields.find((field) => field.name === name)?.value.trim() ?? "";
+    const message = buildContactMessage({
+      name: value("name"), email: value("email"), whatsapp: value("whatsapp"),
+      projectType: value("projectType"), description: value("description"), model: selectedModel?.name,
+    });
+    const submitter = (event.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
+    if (submitter?.value === "email") window.location.href = emailUrl(`Orçamento de site: ${value("name")}`, message);
+    else window.open(whatsappUrl(message), "_blank", "noopener,noreferrer");
+  }
+
   return (
-    <form onSubmit={(event) => event.preventDefault()} aria-label="Formulário de orçamento" aria-describedby="contact-unavailable" className="space-y-6">
+    <form onSubmit={handleSubmit} noValidate aria-label="Formulário de orçamento" aria-describedby="contact-send-info" className="space-y-6">
       {selectedModel && <p className="rounded-md border border-border bg-surface p-4 text-sm">Modelo escolhido: <strong className="font-medium">{selectedModel.name}</strong>. Você pode alterar o modelo e escolher o tipo de projeto abaixo.</p>}
       <div>
         <label htmlFor="contact-model" className="text-sm font-medium">Modelo visual (opcional)</label>
@@ -107,8 +146,11 @@ function ContactFields({ initialService, model, models }: { initialService: stri
         {errorMessage("description")}
       </div>
       <div className="border-t border-border pt-6">
-        <p id="contact-unavailable" className="text-sm text-muted-foreground">O envio pelo formulário estará disponível em breve.</p>
-        <Button type="submit" disabled size="lg" aria-describedby="contact-unavailable" className="mt-4 w-full sm:w-auto">Solicitar orçamento</Button>
+        <p id="contact-send-info" className="text-sm text-muted-foreground">Escolha como enviar: a mensagem já sai preenchida no WhatsApp ou no seu aplicativo de e-mail.</p>
+        <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+          <Button type="submit" name="channel" value="whatsapp" size="lg" className="w-full sm:w-auto">Enviar pelo WhatsApp</Button>
+          <Button type="submit" name="channel" value="email" variant="secondary" size="lg" className="w-full sm:w-auto">Enviar por e-mail</Button>
+        </div>
       </div>
     </form>
   );
