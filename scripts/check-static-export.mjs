@@ -14,8 +14,6 @@ const requiredHTML = [
   "modelos/impacto/index.html",
   "modelos/pessoal/index.html",
   "modelos/institucional/index.html",
-  "demos/pessoal/index.html",
-  "demos/institucional/index.html",
   "modelos/bemviver/index.html",
   "modelos/flowdesk/index.html",
 ];

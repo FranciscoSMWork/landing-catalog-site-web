@@ -17,9 +17,9 @@ const models = [
     description: "Conheça o Modelo 02 — Moderno, uma landing page sofisticada e responsiva, com apresentação de diferenciais e opções comerciais personalizáveis." },
   { slug: "impacto", name: "Modelo 03 — Impacto", demo: "https://landing-impacto-demo.web.app", size: 18740,
     description: "Conheça o Modelo 03 — Impacto, uma landing page responsiva e personalizável, com identidade Dark Premium e presença visual marcante." },
-  { slug: "pessoal", name: "Modelo 04 — Pessoal", demo: "https://landing-catalog.web.app/demos/pessoal/", size: 26014,
+  { slug: "pessoal", name: "Modelo 04 — Pessoal", demo: "https://landing-pessoal-demo.web.app", size: 26014,
     description: "Conheça o Modelo 04 — Pessoal, uma landing page responsiva para apresentar um profissional, sua trajetória, serviços, portfólio e contatos." },
-  { slug: "institucional", name: "Modelo 05 — Institucional", demo: "https://landing-catalog.web.app/demos/institucional/", size: 31442,
+  { slug: "institucional", name: "Modelo 05 — Institucional", demo: "https://landing-institucional-demo.web.app", size: 31442,
     description: "Conheça o Modelo 05 — Institucional, uma landing page responsiva para apresentar uma empresa, seus serviços, diferenciais, equipe e contatos." },
 ];
 const aliases = models.filter((model) => model.old);

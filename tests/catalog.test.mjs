@@ -52,8 +52,8 @@ const expected = [
   { id: "bemviver", slug: "essencial", name: "Modelo 01 — Essencial", category: "minimalista", label: "Elegante e minimalista", demo: "https://landing-wellness-demo.web.app" },
   { id: "flowdesk", slug: "moderno", name: "Modelo 02 — Moderno", category: "moderno", label: "Dinâmico e sofisticado", demo: "https://landing-saas-demo.web.app" },
   { id: "impacto", slug: "impacto", name: "Modelo 03 — Impacto", category: "dark", label: "Dark Premium", demo: "https://landing-impacto-demo.web.app" },
-  { id: "pessoal", slug: "pessoal", name: "Modelo 04 — Pessoal", category: "pessoal", label: "Página pessoal", demo: "https://landing-catalog.web.app/demos/pessoal/" },
-  { id: "institucional", slug: "institucional", name: "Modelo 05 — Institucional", category: "institucional", label: "Institucional para empresas", demo: "https://landing-catalog.web.app/demos/institucional/" },
+  { id: "pessoal", slug: "pessoal", name: "Modelo 04 — Pessoal", category: "pessoal", label: "Página pessoal", demo: "https://landing-pessoal-demo.web.app" },
+  { id: "institucional", slug: "institucional", name: "Modelo 05 — Institucional", category: "institucional", label: "Institucional para empresas", demo: "https://landing-institucional-demo.web.app" },
 ];
 function nodes(element, result = []) {
   if (element && typeof element === "object" && element.props) {
@@ -119,9 +119,8 @@ test("Pessoal and Institucional are registered as Modelos 04 and 05 with own cat
     assert.equal(lib.templateCategoryLabels[model.category], label);
     assert.equal(model.thumbnail, `/images/templates/${slug}/cover.webp`);
     assert.deepEqual(model.images, [`/images/templates/${slug}/abstract.svg`]);
-    assert.equal(model.demoUrl, `https://landing-catalog.web.app/demos/${slug}/`);
+    assert.equal(model.demoUrl, `https://landing-${slug}-demo.web.app`);
     assert.ok(model.seoDescription.includes(name));
-    assert.ok(fs.statSync(path.join(root, "public", "demos", slug, "index.html")).size > 0, "demo page is shipped with the site");
     assert.deepEqual(lib.filterTemplatesByCategory(templates, category).map((t) => t.slug), [slug]);
     assert.ok(!Object.values(lib.templateSlugAliases).includes(slug), "new model needs no alias");
   }

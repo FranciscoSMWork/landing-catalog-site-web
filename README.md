@@ -443,12 +443,12 @@ Dois novos modelos voltados ao público: `pessoal` (página de um profissional) 
 `institucional` (página de uma empresa), cada um com categoria própria
 (“Página pessoal” e “Institucional para empresas”).
 
-Diferente dos modelos 01 a 03, as demonstrações ficam **neste repositório**, como
-páginas HTML estáticas e autocontidas em `public/demos/pessoal/` e
-`public/demos/institucional/`. São publicadas junto com o catálogo em
-https://landing-catalog.web.app/demos/pessoal/ e
-https://landing-catalog.web.app/demos/institucional/, com `noindex` e canonical
-apontando para a página do modelo. Pessoas, empresa, números, contatos e
+Assim como os modelos 01 a 03, cada demonstração é um projeto separado, em
+repositório privado próprio e site Firebase próprio no projeto `landing-catalog`:
+[landing-pessoal-demo](https://github.com/FranciscoSMWork/landing-pessoal-demo)
+(https://landing-pessoal-demo.web.app) e
+[landing-institucional-demo](https://github.com/FranciscoSMWork/landing-institucional-demo)
+(https://landing-institucional-demo.web.app). Pessoas, empresa, números, contatos e
 depoimentos são fictícios e sinalizados como tal na própria demonstração.
 
 Capas (`cover.webp`, 1200×630) e SVGs abstratos ficam em

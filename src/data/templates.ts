@@ -115,7 +115,7 @@ export const templates: Template[] = [
     category: "pessoal",
     thumbnail: "/images/templates/pessoal/cover.webp",
     images: ["/images/templates/pessoal/abstract.svg"],
-    demoUrl: "https://landing-catalog.web.app/demos/pessoal/",
+    demoUrl: "https://landing-pessoal-demo.web.app",
     features: [
       "Apresentação pessoal com foto.",
       "Seção sobre mim e valores.",
@@ -146,7 +146,7 @@ export const templates: Template[] = [
     category: "institucional",
     thumbnail: "/images/templates/institucional/cover.webp",
     images: ["/images/templates/institucional/abstract.svg"],
-    demoUrl: "https://landing-catalog.web.app/demos/institucional/",
+    demoUrl: "https://landing-institucional-demo.web.app",
     features: [
       "Apresentação com números da empresa.",
       "Quem somos, missão, visão e valores.",
