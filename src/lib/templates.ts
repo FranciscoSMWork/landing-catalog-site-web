@@ -3,7 +3,9 @@ import type { Template, TemplateCategory } from "@/types/template";
 export const templateCategoryLabels: Record<TemplateCategory, string> = {
   minimalista: "Elegante e minimalista",
   moderno: "Dinâmico e sofisticado",
-  dark: "Dark Premium"
+  dark: "Dark Premium",
+  pessoal: "Página pessoal",
+  institucional: "Institucional para empresas",
 };
 
 // Compatibilidade centralizada; aliases não são novos registros comerciais.

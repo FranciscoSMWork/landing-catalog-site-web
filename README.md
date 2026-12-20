@@ -435,3 +435,25 @@ Os arquivos de `out/` também foram servidos por HTTP local (rotas 200, slug
 desconhecido 404). Os testes do formulário simulam hooks; não comprovam
 hidratação. A interatividade do contato foi conferida manualmente em navegador
 pelo desenvolvedor.
+
+
+## Modelos 04 — Pessoal e 05 — Institucional — Etapa 11
+
+Dois novos modelos voltados ao público: `pessoal` (página de um profissional) e
+`institucional` (página de uma empresa), cada um com categoria própria
+(“Página pessoal” e “Institucional para empresas”).
+
+Diferente dos modelos 01 a 03, as demonstrações ficam **neste repositório**, como
+páginas HTML estáticas e autocontidas em `public/demos/pessoal/` e
+`public/demos/institucional/`. São publicadas junto com o catálogo em
+https://landing-catalog.web.app/demos/pessoal/ e
+https://landing-catalog.web.app/demos/institucional/, com `noindex` e canonical
+apontando para a página do modelo. Pessoas, empresa, números, contatos e
+depoimentos são fictícios e sinalizados como tal na própria demonstração.
+
+Capas (`cover.webp`, 1200×630) e SVGs abstratos ficam em
+`public/images/templates/<slug>/`. As capas são composições demonstrativas, não
+capturas de tela.
+
+Validação: lint, TypeScript, 11 testes de dados/componentes, build Webpack,
+`check:export` e 6 testes de exportação aprovados.

@@ -52,6 +52,8 @@ const expected = [
   { id: "bemviver", slug: "essencial", name: "Modelo 01 — Essencial", category: "minimalista", label: "Elegante e minimalista", demo: "https://landing-wellness-demo.web.app" },
   { id: "flowdesk", slug: "moderno", name: "Modelo 02 — Moderno", category: "moderno", label: "Dinâmico e sofisticado", demo: "https://landing-saas-demo.web.app" },
   { id: "impacto", slug: "impacto", name: "Modelo 03 — Impacto", category: "dark", label: "Dark Premium", demo: "https://landing-impacto-demo.web.app" },
+  { id: "pessoal", slug: "pessoal", name: "Modelo 04 — Pessoal", category: "pessoal", label: "Página pessoal", demo: "https://landing-catalog.web.app/demos/pessoal/" },
+  { id: "institucional", slug: "institucional", name: "Modelo 05 — Institucional", category: "institucional", label: "Institucional para empresas", demo: "https://landing-catalog.web.app/demos/institucional/" },
 ];
 function nodes(element, result = []) {
   if (element && typeof element === "object" && element.props) {
@@ -67,13 +69,13 @@ function form(parameter) {
   return { element, render: () => { cursor = 0; return nodes(element.type(element.props)); } };
 }
 
-test("three available models in numeric registration order, unique records and original demo URLs", () => {
+test("five available models in numeric registration order, unique records and original demo URLs", () => {
   assert.deepEqual(templates.map((t) => t.name), expected.map((m) => m.name));
   assert.deepEqual(templates.map((t) => t.id), expected.map((m) => m.id), "historical IDs preserved");
   assert.deepEqual(lib.getTemplateSlugs(templates), expected.map((m) => m.slug));
   assert.equal(new Set(templates.map((t) => t.id)).size, templates.length);
   assert.equal(new Set(templates.map((t) => t.slug)).size, templates.length);
-  assert.equal(lib.getActiveTemplates(templates).length, 3);
+  assert.equal(lib.getActiveTemplates(templates).length, 5);
   assert.deepEqual(templates.map((t) => t.demoUrl), expected.map((m) => m.demo));
   assert.deepEqual(templates.map((t) => t.category), expected.map((m) => m.category));
   assert.deepEqual(lib.templateCategoryLabels, Object.fromEntries(expected.map((m) => [m.category, m.label])));
@@ -99,10 +101,30 @@ test("Impacto is registered as Modelo 03 with dark style, own assets, demo and l
   assert.deepEqual(lib.filterTemplatesByCategory(templates, "dark").map((t) => t.slug), ["impacto"]);
   assert.deepEqual(lib.filterTemplatesByCategory(templates, "minimalista").map((t) => t.slug), ["essencial"]);
   assert.deepEqual(lib.filterTemplatesByCategory(templates, "moderno").map((t) => t.slug), ["moderno"]);
-  assert.equal(lib.filterTemplatesByCategory(templates, "todos").length, 3);
+  assert.equal(lib.filterTemplatesByCategory(templates, "todos").length, 5);
   assert.equal(lib.resolveTemplateSlug("impacto"), "impacto");
   assert.ok(!Object.values(lib.templateSlugAliases).includes("impacto"), "new model needs no alias");
   assert.deepEqual(lib.templateSlugAliases, { bemviver: "essencial", flowdesk: "moderno" });
+});
+
+test("Pessoal and Institucional are registered as Modelos 04 and 05 with own category, assets and demos", () => {
+  for (const [slug, name, category, label] of [
+    ["pessoal", "Modelo 04 — Pessoal", "pessoal", "Página pessoal"],
+    ["institucional", "Modelo 05 — Institucional", "institucional", "Institucional para empresas"],
+  ]) {
+    const model = lib.getTemplateBySlug(templates, slug);
+    assert.ok(model);
+    assert.equal(model.name, name);
+    assert.equal(model.category, category);
+    assert.equal(lib.templateCategoryLabels[model.category], label);
+    assert.equal(model.thumbnail, `/images/templates/${slug}/cover.webp`);
+    assert.deepEqual(model.images, [`/images/templates/${slug}/abstract.svg`]);
+    assert.equal(model.demoUrl, `https://landing-catalog.web.app/demos/${slug}/`);
+    assert.ok(model.seoDescription.includes(name));
+    assert.ok(fs.statSync(path.join(root, "public", "demos", slug, "index.html")).size > 0, "demo page is shipped with the site");
+    assert.deepEqual(lib.filterTemplatesByCategory(templates, category).map((t) => t.slug), [slug]);
+    assert.ok(!Object.values(lib.templateSlugAliases).includes(slug), "new model needs no alias");
+  }
 });
 
 test("empty catalog yields no models, slugs, aliases or lookups", () => {
@@ -122,7 +144,7 @@ test("aliases resolve to a single active model; unknown, inherited and inactive 
   assert.deepEqual(lib.getTemplateAliases(templates), ["bemviver", "flowdesk"]);
   // Deactivating only Impacto removes it everywhere without affecting the others.
   const withoutImpacto = templates.map((t) => (t.slug === "impacto" ? { ...t, active: false } : t));
-  assert.deepEqual(lib.getTemplateSlugs(withoutImpacto), ["essencial", "moderno"]);
+  assert.deepEqual(lib.getTemplateSlugs(withoutImpacto), ["essencial", "moderno", "pessoal", "institucional"]);
   assert.equal(lib.getTemplateBySlug(withoutImpacto, "impacto"), undefined);
   assert.deepEqual(lib.getTemplateAliases(withoutImpacto), ["bemviver", "flowdesk"]);
   assert.deepEqual(lib.filterTemplatesByCategory(lib.getActiveTemplates(withoutImpacto), "dark"), []);
@@ -133,15 +155,15 @@ test("aliases resolve to a single active model; unknown, inherited and inactive 
   assert.equal(lib.getTemplateBySlug(inactive, "bemviver"), undefined);
 });
 
-test("public catalog renders the three models in order without mounted or hidden category filters", () => {
+test("public catalog renders the five models in order without mounted or hidden category filters", () => {
   const Catalog = require("../src/app/modelos/page.tsx").default;
   const html = renderToStaticMarkup(React.createElement(Catalog));
   const positions = expected.map((m) => html.indexOf(m.name));
   assert.ok(positions.every((position) => position >= 0));
   assert.deepEqual(positions, [...positions].sort((a, b) => a - b));
   assert.ok(!html.includes("Filtrar modelos") && !html.includes("aria-pressed"));
-  assert.equal((html.match(/<h3[ >]/g) || []).length, 3);
-  assert.equal((html.match(/Ver demonstração/g) || []).length, 3);
+  assert.equal((html.match(/<h3[ >]/g) || []).length, 5);
+  assert.equal((html.match(/Ver demonstração/g) || []).length, 5);
   assert.ok(!html.includes("Conhecer modelo"));
   for (const template of templates) {
     assert.ok(!new RegExp(`href="/modelos/${template.slug}/?"`).test(html));
@@ -176,7 +198,7 @@ test("reusable style filters still support all, selected category, empty state a
   const items = templates.map((t) => ({ id: t.id, category: t.category, content: t.name }));
   const render = (source = items) => nodes(TemplateFilters({ items: source, emptyState: "empty" }));
   filter = "todos";
-  assert.equal(render().filter((n) => n.type === "li").length, 3);
+  assert.equal(render().filter((n) => n.type === "li").length, 5);
   render().find((n) => n.props.children === lib.templateCategoryLabels.minimalista).props.onClick();
   assert.equal(filter, "minimalista");
   assert.equal(render().filter((n) => n.type === "li").length, 1);
@@ -188,7 +210,7 @@ test("reusable style filters still support all, selected category, empty state a
   const empty = render(items.filter((i) => i.category === "moderno"));
   empty.find((n) => n.props.children === "Visualizar todos os modelos").props.onClick();
   assert.equal(filter, "todos");
-  assert.equal(render().filter((n) => n.type === "li").length, 3);
+  assert.equal(render().filter((n) => n.type === "li").length, 5);
   assert.deepEqual(lib.filterTemplatesByCategory(items, "moderno").map((i) => i.id), [templates[1].id]);
   assert.deepEqual(lib.filterTemplatesByCategory(items, "dark").map((i) => i.id), ["impacto"]);
 });
@@ -198,6 +220,8 @@ test("contact resolves new/old query parameters without assigning a service from
     ["essencial", "Modelo 01 — Essencial", "essencial"], ["bemviver", "Modelo 01 — Essencial", "essencial"],
     ["moderno", "Modelo 02 — Moderno", "moderno"], ["flowdesk", "Modelo 02 — Moderno", "moderno"],
     ["impacto", "Modelo 03 — Impacto", "impacto"],
+    ["pessoal", "Modelo 04 — Pessoal", "pessoal"],
+    ["institucional", "Modelo 05 — Institucional", "institucional"],
   ]) {
     const { element, render } = form(`modelo=${slug}`);
     assert.equal(element.props.model.name, name);
@@ -273,7 +297,7 @@ test("model can be changed and cleared manually; service is independent and subm
 });
 
 test("static routes, canonical, OG and compatibility pages work without duplicated commercial content", async () => {
-  assert.deepEqual(route.generateStaticParams().map((p) => p.slug), ["essencial", "moderno", "impacto", "bemviver", "flowdesk"]);
+  assert.deepEqual(route.generateStaticParams().map((p) => p.slug), ["essencial", "moderno", "impacto", "pessoal", "institucional", "bemviver", "flowdesk"]);
   for (const slug of route.generateStaticParams().map((p) => p.slug)) {
     const template = lib.getTemplateBySlug(templates, slug);
     const props = { params: Promise.resolve({ slug }) };
