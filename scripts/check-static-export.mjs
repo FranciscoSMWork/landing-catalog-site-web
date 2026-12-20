@@ -12,11 +12,13 @@ const requiredHTML = [
   "modelos/essencial/index.html",
   "modelos/moderno/index.html",
   "modelos/impacto/index.html",
+  "modelos/pessoal/index.html",
+  "modelos/institucional/index.html",
   "modelos/bemviver/index.html",
   "modelos/flowdesk/index.html",
 ];
 // Páginas comerciais (canonical próprio, indexáveis) e aliases históricos (noindex).
-const commercialSlugs = ["essencial", "moderno", "impacto"];
+const commercialSlugs = ["essencial", "moderno", "impacto", "pessoal", "institucional"];
 const aliasTargets = { bemviver: "essencial", flowdesk: "moderno" };
 const requiredAssets = commercialSlugs.flatMap((slug) => [
   `images/templates/${slug}/cover.webp`,

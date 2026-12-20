@@ -17,10 +17,14 @@ const models = [
     description: "Conheça o Modelo 02 — Moderno, uma landing page sofisticada e responsiva, com apresentação de diferenciais e opções comerciais personalizáveis." },
   { slug: "impacto", name: "Modelo 03 — Impacto", demo: "https://landing-impacto-demo.web.app", size: 18740,
     description: "Conheça o Modelo 03 — Impacto, uma landing page responsiva e personalizável, com identidade Dark Premium e presença visual marcante." },
+  { slug: "pessoal", name: "Modelo 04 — Pessoal", demo: "https://landing-pessoal-demo.web.app", size: 26014,
+    description: "Conheça o Modelo 04 — Pessoal, uma landing page responsiva para apresentar um profissional, sua trajetória, serviços, portfólio e contatos." },
+  { slug: "institucional", name: "Modelo 05 — Institucional", demo: "https://landing-institucional-demo.web.app", size: 31442,
+    description: "Conheça o Modelo 05 — Institucional, uma landing page responsiva para apresentar uma empresa, seus serviços, diferenciais, equipe e contatos." },
 ];
 const aliases = models.filter((model) => model.old);
 
-test("all commercial and compatibility HTML files exist and catalog has exactly three cards in numeric order", () => {
+test("all commercial and compatibility HTML files exist and catalog has exactly five cards in numeric order", () => {
   for (const route of ["", "servicos", "como-funciona", "contato", "modelos", ...models.map((m) => `modelos/${m.slug}`), ...aliases.map((m) => `modelos/${m.old}`)]) {
     assert.ok(read(path.join(route, "index.html")).includes("<html"));
   }
@@ -28,14 +32,14 @@ test("all commercial and compatibility HTML files exist and catalog has exactly 
   const routeDirectories = fs.readdirSync(path.join(output, "modelos"), { withFileTypes: true })
     .filter((entry) => entry.isDirectory() && fs.existsSync(path.join(output, "modelos", entry.name, "index.html")))
     .map((entry) => entry.name).sort();
-  assert.deepEqual(routeDirectories, ["bemviver", "essencial", "flowdesk", "impacto", "moderno"], "no unexpected model routes");
+  assert.deepEqual(routeDirectories, ["bemviver", "essencial", "flowdesk", "impacto", "institucional", "moderno", "pessoal"], "no unexpected model routes");
   const catalog = read("modelos/index.html");
   const positions = models.map((model) => catalog.indexOf(model.name));
   assert.ok(positions.every((position) => position >= 0));
   assert.deepEqual(positions, [...positions].sort((a, b) => a - b));
-  assert.equal(tags(catalog, "h3").length, 3);
+  assert.equal(tags(catalog, "h3").length, 5);
   const visibleCatalog = catalog.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
-  assert.equal((visibleCatalog.match(/Ver demonstração/g) || []).length, 3);
+  assert.equal((visibleCatalog.match(/Ver demonstração/g) || []).length, 5);
   assert.ok(!catalog.includes("Filtrar modelos por categoria") && !catalog.includes("aria-pressed"));
   assert.ok(!catalog.includes("Conhecer modelo"));
   for (const model of models) {
