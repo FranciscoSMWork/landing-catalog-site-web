@@ -1,4 +1,4 @@
-# Estúdio Web — landing-catalog
+# Maier Web — landing-catalog
 
 Base institucional em Next.js App Router, React, TypeScript e Tailwind CSS.
 

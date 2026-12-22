@@ -9,7 +9,7 @@ import { Heading } from "@/components/ui/Heading";
 import { Section } from "@/components/ui/Section";
 
 export const metadata: Metadata = {
-  title: "Design System | Estúdio Web",
+  title: "Design System | Maier Web",
   robots: { index: false, follow: false },
 };
 
@@ -43,7 +43,7 @@ export default function DesignSystemPage() {
           <Badge bordered>Referência interna · Etapa 2</Badge>
           <Heading id="design-system-title" className="mt-6">Design System</Heading>
           <p className="mt-6 max-w-reading text-muted-foreground">
-            Fundamentos e componentes do Estúdio Web. Uma base clara, em azul e violeta
+            Fundamentos e componentes da Maier Web. Uma base clara, em azul e violeta
             e consistente para as próximas páginas.
           </p>
           <nav aria-label="Seções da demonstração" className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm">

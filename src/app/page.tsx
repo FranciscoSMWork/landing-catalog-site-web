@@ -6,7 +6,7 @@ import { ProcessSection } from "@/components/home/ProcessSection";
 import { ContactCTASection } from "@/components/home/ContactCTASection";
 
 export const metadata: Metadata = {
-  title: "Desenvolvimento de Sites e Landing Pages | Estúdio Web",
+  title: "Desenvolvimento de Sites e Landing Pages | Maier Web",
   description: "Criação de sites profissionais, páginas empresariais e landing pages para campanhas. Desenvolvimento moderno, responsivo e personalizado.",
 };
 

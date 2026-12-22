@@ -11,8 +11,8 @@ export function Footer() {
     <footer className="border-t border-border bg-surface text-sm text-muted-foreground">
       <Container className="flex flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between md:gap-8 md:py-12">
         <div>
-          <Link href="/" className="inline-flex min-h-11 items-center font-medium text-foreground transition-colors hover:text-primary">Estúdio Web</Link>
-          <p className="text-xs">© {year} Estúdio Web.</p>
+          <Link href="/" className="inline-flex min-h-11 items-center font-medium text-foreground transition-colors hover:text-primary">Maier Web</Link>
+          <p className="text-xs">© {year} Maier Web.</p>
           <div className="mt-2 flex flex-wrap gap-x-5">
             <a href={contactLinks.email} className={linkClass}>{contact.email}</a>
             <a href={contactLinks.whatsapp} target="_blank" rel="noopener noreferrer" className={linkClass}>WhatsApp {contact.phoneDisplay}</a>

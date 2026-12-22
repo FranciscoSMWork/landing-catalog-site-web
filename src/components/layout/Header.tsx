@@ -9,7 +9,7 @@ export function Header() {
   return (
     <header className="border-b border-border bg-background">
       <Container className="flex flex-col gap-2 py-4 md:min-h-20 md:flex-row md:items-center md:justify-between md:gap-8 md:py-0">
-        <Link href="/" className="inline-flex min-h-11 w-fit items-center text-base font-semibold tracking-tight transition-colors hover:text-primary">Estúdio Web</Link>
+        <Link href="/" className="inline-flex min-h-11 w-fit items-center text-base font-semibold tracking-tight transition-colors hover:text-primary">Maier Web</Link>
         <nav aria-label="Navegação principal" className="flex flex-wrap items-center gap-x-5 gap-y-1">
           <Link href="/" className={linkClass}>Início</Link>
           <Link href="/servicos" className={linkClass}>Serviços</Link>
