@@ -52,7 +52,7 @@ test("all commercial and compatibility HTML files exist and catalog has exactly 
   }
   assert.ok(tags(catalog, "a").some((link) => link.href.replace(/\/$/, "") === "/contato"), "institutional contact navigation preserved");
   assert.equal(canonical(catalog), "https://landing-catalog.web.app/modelos/");
-  assert.ok(catalog.includes("Modelos de Landing Pages Personalizáveis | Estúdio Web"));
+  assert.ok(catalog.includes("Modelos de Landing Pages Personalizáveis | Maier Web"));
   assert.ok(!fs.existsSync(path.join(output, "design-system")));
 });
 
@@ -63,9 +63,9 @@ test("individual model exports carry SEO, accessible images, secure demo links a
     const url = `https://landing-catalog.web.app/modelos/${model.slug}/`;
     assert.equal(canonical(html), url);
     assert.equal(metadata(html, "og:url"), url);
-    assert.equal(metadata(html, "og:title"), `${model.name} | Landing Page Personalizável | Estúdio Web`);
+    assert.equal(metadata(html, "og:title"), `${model.name} | Landing Page Personalizável | Maier Web`);
     assert.equal(metadata(html, "og:image"), `https://landing-catalog.web.app/images/templates/${model.slug}/cover.webp`);
-    assert.ok(html.includes(`<title>${model.name} | Landing Page Personalizável | Estúdio Web</title>`));
+    assert.ok(html.includes(`<title>${model.name} | Landing Page Personalizável | Maier Web</title>`));
     assert.equal(metadata(html, "description"), model.description);
     assert.equal(metadata(html, "og:description"), model.description);
     assert.ok(!metadata(html, "robots")?.includes("noindex"));

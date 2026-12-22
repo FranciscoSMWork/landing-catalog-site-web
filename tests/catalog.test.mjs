@@ -319,7 +319,7 @@ test("static routes, canonical, OG and compatibility pages work without duplicat
   }
   const impacto = await route.generateMetadata({ params: Promise.resolve({ slug: "impacto" }) });
   const description = "Conheça o Modelo 03 — Impacto, uma landing page responsiva e personalizável, com identidade Dark Premium e presença visual marcante.";
-  assert.equal(impacto.title, "Modelo 03 — Impacto | Landing Page Personalizável | Estúdio Web");
+  assert.equal(impacto.title, "Modelo 03 — Impacto | Landing Page Personalizável | Maier Web");
   assert.equal(impacto.description, description);
   assert.equal(impacto.alternates.canonical, "https://landing-catalog.web.app/modelos/impacto/");
   assert.equal(impacto.openGraph.title, impacto.title);

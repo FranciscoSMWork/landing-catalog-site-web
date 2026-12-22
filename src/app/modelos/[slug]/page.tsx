@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: PageProps<"/modelos/[slug]">)
   const { slug } = await params;
   const template = getTemplateBySlug(templates, slug);
   if (!template) notFound();
-  const title = `${template.name} | Landing Page Personalizável | Estúdio Web`;
+  const title = `${template.name} | Landing Page Personalizável | Maier Web`;
   const url = `https://landing-catalog.web.app/modelos/${encodeURIComponent(template.slug)}/`;
   return {
     title,

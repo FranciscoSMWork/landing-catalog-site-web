@@ -15,8 +15,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Estúdio Web",
-  description: "Site institucional do Estúdio Web, em preparação.",
+  title: "Maier Web",
+  description: "Site institucional da Maier Web, em preparação.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
