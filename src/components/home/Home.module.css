@@ -1,21 +1,92 @@
+/* O fundo continua o azul-marinho do cabeçalho; os degradês escondem a borda da imagem. */
 .hero {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at 95% 15%, color-mix(in srgb, var(--secondary) 9%, transparent), transparent 48%),
-    radial-gradient(ellipse at 55% 100%, color-mix(in srgb, var(--primary) 6%, transparent), transparent 55%),
-    var(--background);
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.heroContent {
+  padding-block: 2.5rem 1rem;
+}
+
+.heroText {
+  max-width: 36rem;
+}
+
+.hero .heroTitle {
+  margin-top: 1rem;
+  color: var(--primary-foreground);
+  font-size: clamp(2.25rem, 1.5rem + 3.4vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.heroVisual {
+  position: relative;
+  display: block;
+}
+
+.heroVisual img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.heroVisual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(var(--primary), transparent 30%);
+}
+
+@media (min-width: 64rem) {
+  .hero {
+    display: flex;
+    align-items: center;
+    min-height: clamp(32rem, 51.4vw, 46.25rem);
+  }
+
+  .heroContent {
+    padding-block: 3rem;
+  }
+
+  .heroText {
+    width: 41%;
+    max-width: 28.5rem;
+  }
+
+  .hero .heroTitle {
+    font-size: clamp(2.5rem, 3.9vw, 3.5rem);
+  }
+
+  .heroVisual {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+
+  .heroVisual img {
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 70%;
+  }
+
+  .heroVisual::after {
+    background:
+      linear-gradient(var(--primary), transparent 24%),
+      linear-gradient(90deg, var(--primary) 10%, color-mix(in srgb, var(--primary) 80%, transparent) 30%, transparent 52%);
+  }
 }
 
 .cta {
   position: relative;
   overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--primary) 25%, var(--foreground));
   border-radius: 1rem;
   background:
-    radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--primary) 28%, transparent), transparent 65%),
-    var(--foreground);
+    radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--secondary) 45%, transparent), transparent 65%),
+    var(--primary);
 }
 
 .cta .ctaTitle {
