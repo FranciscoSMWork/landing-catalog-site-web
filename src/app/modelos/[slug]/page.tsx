@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: PageProps<"/modelos/[slug]">)
   const template = getTemplateBySlug(templates, slug);
   if (!template) notFound();
   const title = `${template.name} | Landing Page Personalizável | Maier Web`;
-  const url = `https://landing-catalog.web.app/modelos/${encodeURIComponent(template.slug)}/`;
+  const url = `https://maierweb.com.br/modelos/${encodeURIComponent(template.slug)}/`;
   return {
     title,
     ...(slug !== template.slug ? { robots: { index: false, follow: true } } : {}),
@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: PageProps<"/modelos/[slug]">)
       title,
       description: template.seoDescription ?? template.description,
       url,
-      images: [{ url: new URL(template.thumbnail, "https://landing-catalog.web.app").href, alt: `Apresentação do modelo ${template.name}` }],
+      images: [{ url: new URL(template.thumbnail, "https://maierweb.com.br").href, alt: `Apresentação do modelo ${template.name}` }],
     },
   };
 }

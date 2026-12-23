@@ -64,12 +64,12 @@ const canonicalOf = (html) => html.match(/<link[^>]*rel="canonical"[^>]*href="([
 const hasNoindex = (html) => /<meta[^>]*name="robots"[^>]*content="[^"]*noindex/.test(html);
 for (const slug of commercialSlugs) {
   const html = readFileSync(join(output, "modelos", slug, "index.html"), "utf8");
-  assert(canonicalOf(html) === `https://landing-catalog.web.app/modelos/${slug}/`, `canonical incorreto em modelos/${slug}`);
+  assert(canonicalOf(html) === `https://maierweb.com.br/modelos/${slug}/`, `canonical incorreto em modelos/${slug}`);
   assert(!hasNoindex(html), `modelos/${slug} não deve ter noindex`);
 }
 for (const [alias, slug] of Object.entries(aliasTargets)) {
   const html = readFileSync(join(output, "modelos", alias, "index.html"), "utf8");
-  assert(canonicalOf(html) === `https://landing-catalog.web.app/modelos/${slug}/`, `canonical incorreto em modelos/${alias}`);
+  assert(canonicalOf(html) === `https://maierweb.com.br/modelos/${slug}/`, `canonical incorreto em modelos/${alias}`);
   assert(hasNoindex(html), `modelos/${alias} deve ter noindex`);
 }
 console.log("OK canonical e noindex das páginas de modelos e aliases.");

@@ -13,12 +13,12 @@ import { getActiveTemplates } from "@/lib/templates";
 export const metadata: Metadata = {
   title: "Modelos de Landing Pages Personalizáveis | Maier Web",
   description: "Conheça nossos modelos de landing pages responsivas e personalizáveis. Escolha o design e a estrutura que mais combinam com sua marca.",
-  alternates: { canonical: "https://landing-catalog.web.app/modelos/" },
+  alternates: { canonical: "https://maierweb.com.br/modelos/" },
   openGraph: {
     type: "website",
     title: "Modelos de Landing Pages Personalizáveis | Maier Web",
     description: "Escolha o design e a estrutura que mais combinam com sua marca. Personalizamos sua landing page conforme a proposta do projeto.",
-    url: "https://landing-catalog.web.app/modelos/",
+    url: "https://maierweb.com.br/modelos/",
   },
 };
 
