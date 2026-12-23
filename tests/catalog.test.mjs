@@ -301,9 +301,9 @@ test("static routes, canonical, OG and compatibility pages work without duplicat
     const template = lib.getTemplateBySlug(templates, slug);
     const props = { params: Promise.resolve({ slug }) };
     const metadata = await route.generateMetadata(props);
-    assert.equal(metadata.alternates.canonical, `https://landing-catalog.web.app/modelos/${template.slug}/`);
+    assert.equal(metadata.alternates.canonical, `https://maierweb.com.br/modelos/${template.slug}/`);
     assert.ok(metadata.title.startsWith(template.name));
-    assert.equal(metadata.openGraph.images[0].url, `https://landing-catalog.web.app${template.thumbnail}`);
+    assert.equal(metadata.openGraph.images[0].url, `https://maierweb.com.br${template.thumbnail}`);
     const html = renderToStaticMarkup(await route.default(props));
     assert.equal((html.match(/<h1[ >]/g) || []).length, 1);
     if (slug !== template.slug) {
@@ -321,11 +321,11 @@ test("static routes, canonical, OG and compatibility pages work without duplicat
   const description = "Conheça o Modelo 03 — Impacto, uma landing page responsiva e personalizável, com identidade Dark Premium e presença visual marcante.";
   assert.equal(impacto.title, "Modelo 03 — Impacto | Landing Page Personalizável | Maier Web");
   assert.equal(impacto.description, description);
-  assert.equal(impacto.alternates.canonical, "https://landing-catalog.web.app/modelos/impacto/");
+  assert.equal(impacto.alternates.canonical, "https://maierweb.com.br/modelos/impacto/");
   assert.equal(impacto.openGraph.title, impacto.title);
   assert.equal(impacto.openGraph.description, description);
-  assert.equal(impacto.openGraph.url, "https://landing-catalog.web.app/modelos/impacto/");
-  assert.equal(impacto.openGraph.images[0].url, "https://landing-catalog.web.app/images/templates/impacto/cover.webp");
+  assert.equal(impacto.openGraph.url, "https://maierweb.com.br/modelos/impacto/");
+  assert.equal(impacto.openGraph.images[0].url, "https://maierweb.com.br/images/templates/impacto/cover.webp");
   assert.equal(impacto.robots, undefined);
   const impactoHtml = renderToStaticMarkup(await route.default({ params: Promise.resolve({ slug: "impacto" }) }));
   assert.ok(impactoHtml.includes('href="/contato?modelo=impacto"'));

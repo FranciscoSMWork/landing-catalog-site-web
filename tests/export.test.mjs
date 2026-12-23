@@ -51,7 +51,7 @@ test("all commercial and compatibility HTML files exist and catalog has exactly 
     assert.ok(demos[0].class.includes("w-full") && demos[0].class.includes("bg-primary"));
   }
   assert.ok(tags(catalog, "a").some((link) => link.href.replace(/\/$/, "") === "/contato"), "institutional contact navigation preserved");
-  assert.equal(canonical(catalog), "https://landing-catalog.web.app/modelos/");
+  assert.equal(canonical(catalog), "https://maierweb.com.br/modelos/");
   assert.ok(catalog.includes("Modelos de Landing Pages Personalizáveis | Maier Web"));
   assert.ok(!fs.existsSync(path.join(output, "design-system")));
 });
@@ -60,18 +60,18 @@ test("individual model exports carry SEO, accessible images, secure demo links a
   for (const model of models) {
     const html = read(`modelos/${model.slug}/index.html`);
     assert.equal(tags(html, "h1").length, 1);
-    const url = `https://landing-catalog.web.app/modelos/${model.slug}/`;
+    const url = `https://maierweb.com.br/modelos/${model.slug}/`;
     assert.equal(canonical(html), url);
     assert.equal(metadata(html, "og:url"), url);
     assert.equal(metadata(html, "og:title"), `${model.name} | Landing Page Personalizável | Maier Web`);
-    assert.equal(metadata(html, "og:image"), `https://landing-catalog.web.app/images/templates/${model.slug}/cover.webp`);
+    assert.equal(metadata(html, "og:image"), `https://maierweb.com.br/images/templates/${model.slug}/cover.webp`);
     assert.ok(html.includes(`<title>${model.name} | Landing Page Personalizável | Maier Web</title>`));
     assert.equal(metadata(html, "description"), model.description);
     assert.equal(metadata(html, "og:description"), model.description);
     assert.ok(!metadata(html, "robots")?.includes("noindex"));
     assert.ok(tags(html, "a").some((link) => link.href === model.demo && link.target === "_blank" && link.rel === "noopener noreferrer"));
     assert.ok(tags(html, "a").some((link) => {
-      const target = new URL(link.href, "https://landing-catalog.web.app");
+      const target = new URL(link.href, "https://maierweb.com.br");
       return target.pathname.replace(/\/$/, "") === "/contato" && target.searchParams.get("modelo") === model.slug;
     }));
     for (const image of tags(html, "img")) assert.ok(image.alt);
@@ -101,7 +101,7 @@ test("old URLs are static link pages with canonical and noindex, not duplicate m
   assert.deepEqual(aliases.map((model) => model.old), ["bemviver", "flowdesk"]);
   for (const model of aliases) {
     const html = read(`modelos/${model.old}/index.html`);
-    assert.equal(canonical(html), `https://landing-catalog.web.app/modelos/${model.slug}/`);
+    assert.equal(canonical(html), `https://maierweb.com.br/modelos/${model.slug}/`);
     assert.ok(metadata(html, "robots").includes("noindex"));
     assert.ok(tags(html, "a").some((link) => link.href.replace(/\/$/, "") === `/modelos/${model.slug}`));
     assert.ok(html.includes("Este modelo tem um novo endereço"));
@@ -114,7 +114,7 @@ test("every exported HTML local asset and internal link resolves; old visual ide
   for (const filename of htmlFiles) {
     const html = fs.readFileSync(filename, "utf8");
     for (const match of html.matchAll(/(?:src|href)="(\/[^"#]*)"/g)) {
-      const url = new URL(match[1].replaceAll("&amp;", "&"), "https://landing-catalog.web.app");
+      const url = new URL(match[1].replaceAll("&amp;", "&"), "https://maierweb.com.br");
       const target = path.join(output, decodeURIComponent(url.pathname));
       assert.ok((fs.existsSync(target) && fs.statSync(target).isFile()) || fs.existsSync(path.join(target, "index.html")), `${filename}: ${match[1]}`);
     }
