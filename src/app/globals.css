@@ -6,6 +6,8 @@
   --foreground: #121d34;
   --surface: #f8fafc;
   --muted: #f1f4f8;
+  /* Faixa que separa blocos em sequência; o texto de apoio usa foreground/75. */
+  --band: #e6ebf3;
   /* AA sobre branco e surface; sobre o azul-marinho, usar branco. */
   --muted-foreground: #64748b;
   --border: #e2e8f0;
@@ -26,6 +28,7 @@
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);
   --color-muted: var(--muted);
+  --color-band: var(--band);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
   --color-control-border: var(--control-border);

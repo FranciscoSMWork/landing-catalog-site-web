@@ -28,6 +28,7 @@ export default function ServicesPage() {
       </Section>
       <ServiceDetail
         slug="profissionais"
+        tone="band"
         title="Sites profissionais e portfólios."
         description="Apresente sua trajetória, experiências, projetos e serviços em um site profissional desenvolvido para valorizar seu trabalho."
         audienceTitle="Para quem"
@@ -44,13 +45,14 @@ export default function ServicesPage() {
       />
       <ServiceDetail
         slug="campanhas"
+        tone="band"
         title="Landing pages para campanhas e vendas."
         description="Páginas desenvolvidas para apresentar produtos, divulgar lançamentos, promover eventos e incentivar ações específicas dos visitantes."
         audienceTitle="Possíveis aplicações"
         audience={["Lançamento de produtos.", "Divulgação de cursos.", "Campanhas promocionais.", "Eventos.", "Captação de contatos.", "Divulgação de aplicativos e serviços."]}
         features={["Apresentação do produto.", "Benefícios e diferenciais.", "Chamadas para ação.", "Formulários de interesse.", "Integrações externas, conforme escopo contratado.", "Links para plataformas de pagamento externas."]}
       />
-      <Section spacing="lg" aria-labelledby="services-contact-title" className="border-t border-border bg-surface">
+      <Section spacing="lg" aria-labelledby="services-contact-title">
         <Container>
           <div className="max-w-reading">
             <Heading level="h2" id="services-contact-title">Não sabe qual solução escolher?</Heading>

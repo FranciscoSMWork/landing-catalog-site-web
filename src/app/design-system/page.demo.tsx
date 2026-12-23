@@ -18,6 +18,7 @@ const colors = [
   { name: "foreground", className: "bg-foreground" },
   { name: "surface", className: "bg-surface" },
   { name: "muted", className: "bg-muted" },
+  { name: "band", className: "bg-band" },
   { name: "muted-foreground", className: "bg-muted-foreground" },
   { name: "border", className: "bg-border" },
   { name: "primary", className: "bg-primary" },
