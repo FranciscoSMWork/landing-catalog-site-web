@@ -227,18 +227,16 @@ test("contact resolves new/old query parameters without assigning a service from
     assert.equal(element.props.model.slug, resolved);
     assert.equal(element.props.initialService, "");
     const fields = render();
-    assert.equal(fields.find((n) => n.props.id === "contact-model").props.value, resolved);
-    // Options are generated from the active models passed by props, in catalog order.
-    const options = fields.filter((n) => n.type === "option" && n.props.value !== "" && expected.some((m) => m.slug === n.props.value));
-    assert.deepEqual(options.map((n) => [n.props.value, n.props.children]), expected.map((m) => [m.slug, m.name]));
+    assert.ok(!fields.some((n) => n.props.id === "contact-model" || n.props.name === "model"), "no visual model field");
     assert.ok(fields.some((n) => n.type === "p" && React.Children.toArray(n.props.children).some((c) => c?.props?.children === name)), "chosen model summary");
     assert.deepEqual(fields.filter((n) => n.props.type === "submit").map((n) => [n.props.value, Boolean(n.props.disabled)]), [["whatsapp", false], ["email", false]]);
     assert.equal(fields.find((n) => n.props.name === "projectType").props.defaultValue, "");
   }
   for (const parameter of ["", "modelo=invalid", "modelo=constructor", "modelo=Impacto", "modelo=impacto-dark"]) {
-    const { element } = form(parameter);
+    const { element, render } = form(parameter);
     assert.equal(element.props.model, undefined);
     assert.equal(element.props.initialService, "");
+    assert.ok(!render().some((n) => n.props.id === "contact-model" || n.props.name === "model"), "no visual model field");
   }
   const { element } = form("modelo=flowdesk&servico=campanhas");
   assert.equal(element.props.initialService, "campanhas");
@@ -249,21 +247,14 @@ test("contact resolves new/old query parameters without assigning a service from
   assert.notEqual(form("modelo=impacto").element.key, form("modelo=moderno").element.key);
 });
 
-test("model can be changed and cleared manually; service is independent and submit sends a prefilled WhatsApp or e-mail message", () => {
+test("model from the link goes in the message; service is independent and submit sends a prefilled WhatsApp or e-mail message", () => {
   const { render } = form("modelo=essencial&servico=empresas");
-  let fields = render();
-  fields.find((n) => n.props.id === "contact-model").props.onChange({ currentTarget: { value: "moderno" } });
-  fields = render();
-  assert.equal(fields.find((n) => n.props.id === "contact-model").props.value, "moderno");
-  assert.ok(fields.some((n) => n.props.children === models[1].name));
+  const fields = render();
+  assert.ok(fields.some((n) => n.props.children === models[0].name));
   const service = fields.find((n) => n.props.name === "projectType");
   assert.equal(service.props.defaultValue, "empresas");
   assert.ok(!service.props.disabled && service.props.value === undefined && service.props.onChange);
   service.props.onChange({ currentTarget: { name: "projectType", value: "campanhas" } });
-  fields.find((n) => n.props.id === "contact-model").props.onChange({ currentTarget: { value: "impacto" } });
-  assert.equal(render().find((n) => n.props.id === "contact-model").props.value, "impacto");
-  fields.find((n) => n.props.id === "contact-model").props.onChange({ currentTarget: { value: "" } });
-  assert.equal(render().find((n) => n.props.id === "contact-model").props.value, "");
   let prevented = false;
   const opened = [];
   globalThis.window = { open: (...args) => opened.push(args), location: { href: "" } };
@@ -288,6 +279,7 @@ test("model can be changed and cleared manually; service is independent and subm
   assert.equal(url.origin + url.pathname, "https://wa.me/5551997465222");
   const text = url.searchParams.get("text");
   assert.ok(text.includes("Nome: Ana") && text.includes("Tipo de projeto: Site empresarial") && text.includes("Site para minha clínica"));
+  assert.ok(text.includes("Modelo escolhido: Modelo 01 — Essencial"), "model from the link is sent");
   assert.ok(!text.includes("WhatsApp:"), "empty optional field is omitted");
   submit(values, "email");
   assert.ok(globalThis.window.location.href.startsWith("mailto:franciscosmwork@outlook.com?subject="));
