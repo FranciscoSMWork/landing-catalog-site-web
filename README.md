@@ -57,6 +57,9 @@ Tailwind CSS 4 por `@theme inline`. Geist Sans é a fonte principal e Geist Mono
   a escala desktop entra em 1024 px. Texto normal 16, secundário 14, pequeno 12 px.
 - Containers: `variant="default"` (1200 px), `narrow` (768 px), `wide` (1400 px).
   Larguras incluem padding lateral de 20/32/40 px.
+- Escala: acima de 1618 px de janela, o tamanho base cresce de 16 px até 21,6 px
+  (`html` em `globals.css`), e textos, espaços e containers acompanham. As medidas em
+  px desta seção valem para a base de 16 px. Usar rem em componentes novos.
 - Seções: `spacing="sm"`, `md` ou `lg`. Padding por lado em mobile/tablet/desktop:
   40/56/64, 56/72/96 e 72/96/120 px, respectivamente.
 - Button: variantes `primary`, `secondary`, `outline`, `ghost` e, para
