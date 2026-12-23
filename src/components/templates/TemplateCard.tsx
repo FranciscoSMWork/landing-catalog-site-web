@@ -24,7 +24,7 @@ export function TemplateCard({ template }: { template: Template }) {
       </ul>
       {template.demoUrl && (
         <a href={template.demoUrl} target="_blank" rel="noopener noreferrer" className={buttonStyles({ variant: "primary", className: "mt-6 w-full" })}>
-          Ver demonstração<ExternalLink size={16} strokeWidth={1.75} aria-hidden="true" focusable="false" className="shrink-0" /><span className="sr-only">: {template.name} (abre em nova aba)</span>
+          Ver demonstração<ExternalLink strokeWidth={1.75} aria-hidden="true" focusable="false" className="size-4 shrink-0" /><span className="sr-only">: {template.name} (abre em nova aba)</span>
         </a>
       )}
     </Card>

@@ -65,6 +65,12 @@
 }
 
 @layer base {
+  /* Em telas acima de 1456 px, tudo que usa rem cresce junto com a janela (20 px em 1820 px),
+     para o conteúdo não ficar pequeno e distante. O limite é 150%, a partir de 2184 px. */
+  html {
+    font-size: clamp(100%, 1.0989vw, 150%);
+  }
+
   body {
     background: var(--background);
     color: var(--foreground);
