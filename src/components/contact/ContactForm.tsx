@@ -32,7 +32,7 @@ export function buildContactMessage(data: { name: string; email: string; whatsap
     `E-mail: ${data.email}`,
     data.whatsapp ? `WhatsApp: ${data.whatsapp}` : undefined,
     `Tipo de projeto: ${projectLabel}`,
-    data.model ? `Modelo visual: ${data.model}` : undefined,
+    data.model ? `Modelo escolhido: ${data.model}` : undefined,
     "",
     "Sobre o projeto:",
     data.description,
@@ -47,9 +47,7 @@ const requiredMessages: Record<FieldName, string> = {
   description: "Descreva sua ideia para o projeto.",
 };
 
-function ContactFields({ initialService, model, models }: { initialService: string; model?: ContactModel; models: ContactModel[] }) {
-  const [selectedSlug, setSelectedSlug] = useState(model?.slug ?? "");
-  const selectedModel = models.find((item) => item.slug === selectedSlug);
+function ContactFields({ initialService, model }: { initialService: string; model?: ContactModel }) {
   const [errors, setErrors] = useState<Errors>({});
 
   function validate(field: FieldElement) {
@@ -97,7 +95,7 @@ function ContactFields({ initialService, model, models }: { initialService: stri
     const value = (name: FieldName) => fields.find((field) => field.name === name)?.value.trim() ?? "";
     const message = buildContactMessage({
       name: value("name"), email: value("email"), whatsapp: value("whatsapp"),
-      projectType: value("projectType"), description: value("description"), model: selectedModel?.name,
+      projectType: value("projectType"), description: value("description"), model: model?.name,
     });
     const submitter = (event.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
     if (submitter?.value === "email") window.location.href = emailUrl(`Orçamento de site: ${value("name")}`, message);
@@ -106,14 +104,7 @@ function ContactFields({ initialService, model, models }: { initialService: stri
 
   return (
     <form onSubmit={handleSubmit} noValidate aria-label="Formulário de orçamento" aria-describedby="contact-send-info" className="space-y-6">
-      {selectedModel && <p className="rounded-md border border-border bg-surface p-4 text-sm">Modelo escolhido: <strong className="font-medium">{selectedModel.name}</strong>. Você pode alterar o modelo e escolher o tipo de projeto abaixo.</p>}
-      <div>
-        <label htmlFor="contact-model" className="text-sm font-medium">Modelo visual (opcional)</label>
-        <select id="contact-model" name="model" className={fieldClass} value={selectedSlug} onChange={(event) => setSelectedSlug(event.currentTarget.value)}>
-          <option value="">Ainda não escolhi um modelo</option>
-          {models.map((item) => <option key={item.slug} value={item.slug}>{item.name}</option>)}
-        </select>
-      </div>
+      {model && <p className="rounded-md border border-border bg-surface p-4 text-sm">Modelo escolhido: <strong className="font-medium">{model.name}</strong>. Escolha o tipo de projeto abaixo.</p>}
       <p className="text-sm text-muted-foreground">Os campos indicados como obrigatórios precisam ser preenchidos.</p>
       <div className="grid gap-6 md:grid-cols-2">
         <div>
@@ -163,5 +154,5 @@ export function ContactForm({ models = [] }: { models?: ContactModel[] }) {
 
   const model = models.find((item) => item.slug === resolveTemplateSlug(searchParams.get("modelo") ?? ""));
 
-  return <ContactFields key={`${model?.slug ?? ""}:${initialService}`} initialService={initialService} model={model} models={models} />;
+  return <ContactFields key={`${model?.slug ?? ""}:${initialService}`} initialService={initialService} model={model} />;
 }

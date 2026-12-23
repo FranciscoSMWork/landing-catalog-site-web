@@ -200,13 +200,13 @@ Twitter Card ou dados estruturados de produtos neste projeto; não foram criados
 ### Contato independente da finalidade comercial
 
 `/contato?modelo=essencial`, `/contato?modelo=moderno` e `/contato?modelo=impacto`
-selecionam o modelo visual. As opções do select vêm dos modelos ativos.
+identificam o modelo de origem, mostrado em um aviso no formulário e incluído na mensagem.
 Os parâmetros antigos continuam aceitos, exibindo os nomes atuais. Valores
 inválidos ou ausentes não selecionam um modelo como fallback.
 
-O select **Modelo visual (opcional)** permite trocar ou limpar a escolha. O tipo
+O formulário não tem campo para escolher o modelo; ele vem só do link. O tipo
 de projeto é independente: somente `servico=profissionais`, `empresas` ou
-`campanhas` pode pré-selecioná-lo. O visitante pode alterar ambas as escolhas;
+`campanhas` pode pré-selecioná-lo, e o visitante pode alterá-lo;
 um estilo visual não determina automaticamente uma finalidade comercial.
 Ao navegar para outro modelo/serviço, os campos são reiniciados como antes.
 
