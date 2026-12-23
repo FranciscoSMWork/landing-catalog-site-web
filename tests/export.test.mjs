@@ -139,3 +139,11 @@ test("header and footer link to the external Sobre mim landing page in a new tab
     }
   }
 });
+
+test("home hero exports both versions of the illustration with alternative text", () => {
+  const html = read("index.html");
+  const desktop = tags(html, "source").find((source) => source.srcSet === "/images/home/hero-desk.webp");
+  const mobile = tags(html, "img").find((image) => image.src === "/images/home/hero-desk-mobile.webp");
+  assert.ok(desktop?.media && mobile?.alt);
+  for (const asset of [desktop.srcSet, mobile.src]) assert.ok(fs.statSync(path.join(output, asset)).size > 0);
+});

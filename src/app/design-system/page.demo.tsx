@@ -18,6 +18,7 @@ const colors = [
   { name: "foreground", className: "bg-foreground" },
   { name: "surface", className: "bg-surface" },
   { name: "muted", className: "bg-muted" },
+  { name: "band", className: "bg-band" },
   { name: "muted-foreground", className: "bg-muted-foreground" },
   { name: "border", className: "bg-border" },
   { name: "primary", className: "bg-primary" },
@@ -31,6 +32,7 @@ const colors = [
   { name: "disabled-foreground", className: "bg-disabled-foreground" },
 ];
 const buttonVariants = ["primary", "secondary", "outline", "ghost"] as const;
+const inverseButtonVariants = ["inverse", "inverse-outline"] as const;
 const buttonSizes = ["sm", "md", "lg"] as const;
 const containerVariants = ["narrow", "default", "wide"] as const;
 const sectionSizes = ["sm", "md", "lg"] as const;
@@ -43,8 +45,8 @@ export default function DesignSystemPage() {
           <Badge bordered>Referência interna · Etapa 2</Badge>
           <Heading id="design-system-title" className="mt-6">Design System</Heading>
           <p className="mt-6 max-w-reading text-muted-foreground">
-            Fundamentos e componentes da Maier Web. Uma base clara, em azul e violeta
-            e consistente para as próximas páginas.
+            Fundamentos e componentes da Maier Web. Uma base clara, em azul-marinho,
+            branco e cinza-azulado, consistente para as próximas páginas.
           </p>
           <nav aria-label="Seções da demonstração" className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm">
             {[ ["paleta", "Paleta"], ["tipografia", "Tipografia"], ["botoes", "Botões"], ["componentes", "Componentes"], ["containers", "Containers"], ["espacamento", "Espaçamento"]].map(([id, label]) => (
@@ -98,6 +100,14 @@ export default function DesignSystemPage() {
                 <div className="mt-4 flex flex-wrap items-center gap-3">
                   {buttonSizes.map((size) => <Button key={size} variant={variant} size={size}>{variant} · {size}</Button>)}
                   <Button variant={variant} disabled>{variant} · desabilitado</Button>
+                </div>
+              </div>
+            ))}
+            {inverseButtonVariants.map((variant) => (
+              <div key={variant}>
+                <Heading level="h3">{variant}</Heading>
+                <div className="mt-4 flex flex-wrap items-center gap-3 rounded-md bg-primary p-6">
+                  {buttonSizes.map((size) => <Button key={size} variant={variant} size={size}>{variant} · {size}</Button>)}
                 </div>
               </div>
             ))}

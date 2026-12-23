@@ -20,10 +20,10 @@ export function ContactCTASection() {
               Conte-nos sobre sua ideia e descubra como podemos transformá-la em um site profissional.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link href="/contato" className={buttonStyles({ size: "lg", className: "w-full sm:w-auto" })}>
+              <Link href="/contato" className={buttonStyles({ variant: "inverse", size: "lg", className: "w-full sm:w-auto" })}>
                 Solicitar orçamento
               </Link>
-              <a href={contactLinks.whatsapp} target="_blank" rel="noopener noreferrer" className={buttonStyles({ variant: "secondary", size: "lg", className: "w-full sm:w-auto" })}>
+              <a href={contactLinks.whatsapp} target="_blank" rel="noopener noreferrer" className={buttonStyles({ variant: "inverse-outline", size: "lg", className: "w-full sm:w-auto" })}>
                 Chamar no WhatsApp
               </a>
             </div>

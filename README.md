@@ -44,22 +44,23 @@ Os nomes técnicos dos sites Firebase das demonstrações permanecem inalterados
 
 ## Design System — Etapa 2
 
-Tema claro monocromático com tokens em `src/app/globals.css`, integrados ao
+Tema claro com tokens em `src/app/globals.css`, integrados ao
 Tailwind CSS 4 por `@theme inline`. Geist Sans é a fonte principal e Geist Mono
 é reservada a referências técnicas. Não há alternância automática de tema.
 
-- Cores: fundo branco, superfície `#FAFAFA`, texto `#171717`, bordas `#E5E5E5`,
-  primário `#171717` com texto branco e hover `#333333`.
-- Texto secundário: `#707070`, um pequeno ajuste sobre a referência `#737373`
-  para manter contraste sobre a superfície e o fundo muted `#F5F5F5`.
+- Cores: azul-marinho `#121D34` (texto, primário, cabeçalho e tela inicial),
+  branco `#FFFFFF` (fundo) e cinza-azulado `#64748B` (texto secundário). Superfície
+  `#F8FAFC`, muted `#F1F4F8`, bordas `#E2E8F0` e hover `#2A3A5C` são derivados.
+- `#64748B` só é usado sobre branco ou superfície. Sobre o azul-marinho, o texto é
+  branco, para manter contraste AA.
 - Títulos mobile/desktop: H1 36/56, H2 30/40, H3 24/28 e H4 18/22 px;
   a escala desktop entra em 1024 px. Texto normal 16, secundário 14, pequeno 12 px.
 - Containers: `variant="default"` (1200 px), `narrow` (768 px), `wide` (1400 px).
   Larguras incluem padding lateral de 20/32/40 px.
 - Seções: `spacing="sm"`, `md` ou `lg`. Padding por lado em mobile/tablet/desktop:
   40/56/64, 56/72/96 e 72/96/120 px, respectivamente.
-- Button: variantes `primary`, `secondary`, `outline`, `ghost`; tamanhos `sm`,
-  `md`, `lg`; alturas mínimas de 44/48/56 px. O tipo nativo padrão é `button`.
+- Button: variantes `primary`, `secondary`, `outline`, `ghost` e, para
+  fundos azul-marinho, `inverse` e `inverse-outline`; tamanhos `sm`, `md`, `lg`; alturas mínimas de 44/48/56 px. O tipo nativo padrão é `button`.
   Para navegação, usar `next/link` com `buttonStyles({ variant, size })`.
 - Badge: rótulo neutro com borda opcional (`bordered`). Card: bloco estático,
   ou link semântico ao receber `href`; apenas a versão link tem hover.
@@ -457,3 +458,15 @@ capturas de tela.
 
 Validação: lint, TypeScript, 11 testes de dados/componentes, build Webpack,
 `check:export` e 6 testes de exportação aprovados.
+
+
+## Tema azul-marinho e imagem da tela inicial — Etapa 12
+
+O tema azul e violeta deu lugar a `#121D34`, `#FFFFFF` e `#64748B`, aplicados pelos
+tokens de `src/app/globals.css` em todas as páginas. As capas dos modelos mantêm as
+cores próprias de cada demonstração.
+
+A tela inicial usa uma ilustração 3D própria em `public/images/home/`:
+`hero-desk.webp` (3840×1230, fundo a partir de 1024 px) e `hero-desk-mobile.webp`
+(1280×800, recorte exibido abaixo do texto em telas menores). A página que aparece
+no notebook e no celular é fictícia.

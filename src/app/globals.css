@@ -3,20 +3,22 @@
 :root {
   color-scheme: light;
   --background: #ffffff;
-  --foreground: #0f172a;
-  --surface: #f8faff;
-  --muted: #eef2ff;
-  /* AA em branco e nas superfícies azuladas. */
-  --muted-foreground: #5b6b82;
+  --foreground: #121d34;
+  --surface: #f8fafc;
+  --muted: #f1f4f8;
+  /* Faixa que separa blocos em sequência; o texto de apoio usa foreground/75. */
+  --band: #e6ebf3;
+  /* AA sobre branco e surface; sobre o azul-marinho, usar branco. */
+  --muted-foreground: #64748b;
   --border: #e2e8f0;
   --control-border: #7c8ba1;
-  --primary: #4f46e5;
+  --primary: #121d34;
   --primary-foreground: #ffffff;
-  --primary-hover: #4338ca;
-  --secondary: #8b5cf6;
-  --secondary-surface: #f5f3ff;
-  --secondary-foreground: #6d28d9;
-  --focus-ring: #4f46e5;
+  --primary-hover: #2a3a5c;
+  --secondary: #64748b;
+  --secondary-surface: #f1f4f8;
+  --secondary-foreground: #121d34;
+  --focus-ring: #121d34;
   --disabled: #e2e8f0;
   --disabled-foreground: #475569;
 }
@@ -26,6 +28,7 @@
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);
   --color-muted: var(--muted);
+  --color-band: var(--band);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
   --color-control-border: var(--control-border);
