@@ -25,16 +25,16 @@ const materials = ["Nome profissional ou empresarial.", "Descrição dos serviç
 export default function ProcessPage() {
   return (
     <>
-      <Section spacing="lg" aria-labelledby="process-title">
+      <Section spacing="lg" aria-labelledby="process-title" className="bg-band">
         <Container>
           <div className="max-w-reading">
-            <Badge>NOSSO PROCESSO</Badge>
+            <Badge onBand>NOSSO PROCESSO</Badge>
             <Heading id="process-title" className="mt-6 text-balance">Simples do início ao fim.</Heading>
-            <p className="mt-6 text-muted-foreground sm:text-lg">Um processo organizado e transparente para transformar sua ideia em um site profissional.</p>
+            <p className="mt-6 text-foreground/75 sm:text-lg">Um processo organizado e transparente para transformar sua ideia em um site profissional.</p>
           </div>
         </Container>
       </Section>
-      <Section aria-labelledby="steps-title" className="border-t border-border">
+      <Section aria-labelledby="steps-title">
         <Container>
           <div className="max-w-reading">
             <Heading level="h2" id="steps-title">Da ideia à publicação.</Heading>
