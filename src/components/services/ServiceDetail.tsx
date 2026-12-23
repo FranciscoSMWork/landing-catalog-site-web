@@ -36,7 +36,7 @@ export function ServiceDetail({ slug, title, description, audienceTitle, audienc
               Solicitar orçamento
             </Link>
           </div>
-          <Card className={cn("space-y-8", band ? "border-transparent" : "bg-surface lg:order-first")}>
+          <Card className={cn("space-y-8", band ? "border-transparent lg:order-first" : "bg-surface")}>
             <div>
               <Heading level="h3">{audienceTitle}</Heading>
               <ul className="mt-4 list-disc space-y-2 pl-5 text-muted-foreground marker:text-muted-foreground">

@@ -46,7 +46,7 @@ export function ResponsiveMockup() {
           <div className={styles.homeIndicator} />
         </div>
       </div>
-      <figcaption className="mt-4 text-center text-xs leading-relaxed text-muted-foreground">
+      <figcaption className="mt-4 text-center text-xs leading-relaxed text-foreground/75">
         Demonstração conceitual de website. Não representa um projeto entregue.
       </figcaption>
     </figure>

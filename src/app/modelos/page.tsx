@@ -26,16 +26,16 @@ export default function TemplatesPage() {
   const activeTemplates = getActiveTemplates(templates);
   return (
     <>
-      <Section spacing="lg" aria-labelledby="catalog-title">
+      <Section spacing="lg" aria-labelledby="catalog-title" className="bg-band">
         <Container>
           <div className="max-w-reading">
-            <Badge>NOSSOS MODELOS</Badge>
+            <Badge onBand>NOSSOS MODELOS</Badge>
             <Heading id="catalog-title" className="mt-6 text-balance">Encontre o modelo ideal para sua marca</Heading>
-            <p className="mt-6 text-muted-foreground sm:text-lg">Escolha a estrutura que mais combina com seu negócio. Personalizamos textos, imagens, cores e identidade visual de acordo com a proposta do seu projeto.</p>
+            <p className="mt-6 text-foreground/75 sm:text-lg">Escolha a estrutura que mais combina com seu negócio. Personalizamos textos, imagens, cores e identidade visual de acordo com a proposta do seu projeto.</p>
           </div>
         </Container>
       </Section>
-      <Section aria-labelledby="available-templates-title" className="border-t border-border">
+      <Section aria-labelledby="available-templates-title">
         <Container>
           <Heading level="h2" id="available-templates-title" className="mb-8">Modelos disponíveis</Heading>
           {activeTemplates.length > 0 ? (

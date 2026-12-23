@@ -17,17 +17,17 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <Section spacing="lg" aria-labelledby="contact-title">
+      <Section spacing="lg" aria-labelledby="contact-title" className="bg-band">
         <Container variant="narrow">
-          <Badge>ENTRE EM CONTATO</Badge>
+          <Badge onBand>ENTRE EM CONTATO</Badge>
           <Heading id="contact-title" className="mt-6 text-balance">Vamos conversar sobre seu projeto?</Heading>
-          <p className="mt-6 text-muted-foreground sm:text-lg">Fale direto comigo pelo WhatsApp ou e-mail, ou preencha o formulário abaixo e envie sua ideia com a mensagem já pronta.</p>
+          <p className="mt-6 text-foreground/75 sm:text-lg">Fale direto comigo pelo WhatsApp ou e-mail, ou preencha o formulário abaixo e envie sua ideia com a mensagem já pronta.</p>
           <div className="mt-8">
             <ContactChannels />
           </div>
         </Container>
       </Section>
-      <Section aria-labelledby="form-title" className="border-t border-border">
+      <Section aria-labelledby="form-title">
         <Container variant="narrow">
           <Heading level="h2" id="form-title">Sobre o seu projeto</Heading>
           <div className="mt-8">
