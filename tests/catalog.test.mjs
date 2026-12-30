@@ -243,6 +243,9 @@ test("contact resolves new/old query parameters without assigning a service from
   const impacto = form("modelo=impacto&servico=empresas").element;
   assert.equal(impacto.props.model.slug, "impacto");
   assert.equal(impacto.props.initialService, "empresas");
+  const system = form("servico=contabilidade");
+  assert.equal(system.element.props.initialService, "contabilidade");
+  assert.ok(system.render().some((n) => n.type === "option" && n.props.value === "contabilidade"));
   // Distinct keys remount the fields when the query changes (form reset).
   assert.notEqual(form("modelo=impacto").element.key, form("modelo=moderno").element.key);
 });

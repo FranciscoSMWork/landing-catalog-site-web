@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AccountingSystemSection } from "@/components/systems/AccountingSystemSection";
 import { TemplateCard } from "@/components/templates/TemplateCard";
 import { TemplateGrid } from "@/components/templates/TemplateGrid";
 import { Badge } from "@/components/ui/Badge";
@@ -50,7 +49,6 @@ export default function TemplatesPage() {
           )}
         </Container>
       </Section>
-      <AccountingSystemSection />
     </>
   );
 }

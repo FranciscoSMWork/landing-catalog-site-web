@@ -13,7 +13,6 @@ export function Header() {
         <nav aria-label="Navegação principal" className="flex flex-wrap items-center gap-x-5 gap-y-1">
           <Link href="/" className={linkClass}>Início</Link>
           <Link href="/servicos" className={linkClass}>Serviços</Link>
-          <Link href="/modelos" className={linkClass}>Modelos</Link>
           <Link href="/como-funciona" className={linkClass}>Como funciona</Link>
           <Link href="/contato" className={linkClass}>Contato</Link>
           <a href={aboutMeUrl} target="_blank" rel="noopener noreferrer" className={buttonStyles({ variant: "inverse-outline", size: "sm" })}>

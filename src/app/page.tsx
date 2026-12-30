@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { AccountingHeroSlide } from "@/components/home/AccountingHeroSlide";
+import { HeroCarousel } from "@/components/home/HeroCarousel";
 import { HeroSection } from "@/components/home/HeroSection";
 import { ServicesSection } from "@/components/home/ServicesSection";
 import { BenefitsSection } from "@/components/home/BenefitsSection";
@@ -13,7 +15,10 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <HeroSection />
+      <HeroCarousel labels={["Sites e landing pages", "Sistema para escritórios de contabilidade"]}>
+        <HeroSection />
+        <AccountingHeroSlide />
+      </HeroCarousel>
       <ServicesSection />
       <BenefitsSection />
       <ProcessSection />

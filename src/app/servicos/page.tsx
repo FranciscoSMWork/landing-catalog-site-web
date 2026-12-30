@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ResponsiveMockup } from "@/components/visuals/ResponsiveMockup";
 import Link from "next/link";
+import { FeaturedSolutions } from "@/components/services/FeaturedSolutions";
 import { ServiceDetail } from "@/components/services/ServiceDetail";
 import { Badge } from "@/components/ui/Badge";
 import { buttonStyles } from "@/components/ui/Button";
@@ -26,6 +27,7 @@ export default function ServicesPage() {
           <ResponsiveMockup />
         </Container>
       </Section>
+      <FeaturedSolutions />
       <ServiceDetail
         slug="profissionais"
         title="Sites profissionais e portfólios."

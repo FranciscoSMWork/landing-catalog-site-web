@@ -18,6 +18,7 @@ const projectOptions = [
   { value: "profissionais", label: "Site profissional" },
   { value: "empresas", label: "Site empresarial" },
   { value: "campanhas", label: "Landing page para campanha" },
+  { value: "contabilidade", label: "Sistema para escritório de contabilidade" },
   { value: "indefinido", label: "Ainda não sei" },
 ];
 const fieldClass = "mt-2 block min-h-12 w-full min-w-0 rounded-md border border-control-border bg-background px-3 py-3 text-base text-foreground aria-invalid:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
@@ -98,7 +99,7 @@ function ContactFields({ initialService, model }: { initialService: string; mode
       projectType: value("projectType"), description: value("description"), model: model?.name,
     });
     const submitter = (event.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
-    if (submitter?.value === "email") window.location.href = emailUrl(`Orçamento de site: ${value("name")}`, message);
+    if (submitter?.value === "email") window.location.href = emailUrl(`Orçamento de ${value("projectType") === "contabilidade" ? "sistema" : "site"}: ${value("name")}`, message);
     else window.open(whatsappUrl(message), "_blank", "noopener,noreferrer");
   }
 
@@ -150,7 +151,7 @@ function ContactFields({ initialService, model }: { initialService: string; mode
 export function ContactForm({ models = [] }: { models?: ContactModel[] }) {
   const searchParams = useSearchParams();
   const service = searchParams.get("servico") ?? "";
-  const initialService = ["profissionais", "empresas", "campanhas"].includes(service) ? service : "";
+  const initialService = ["profissionais", "empresas", "campanhas", "contabilidade"].includes(service) ? service : "";
 
   const model = models.find((item) => item.slug === resolveTemplateSlug(searchParams.get("modelo") ?? ""));
 
