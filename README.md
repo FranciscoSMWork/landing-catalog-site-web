@@ -119,8 +119,8 @@ O Footer é síncrono e calcula o copyright durante a geração estática, sem
   associadas aos campos. A correção do valor remove a mensagem de erro.
 
 O formulário é um Client Component isolado em `Suspense`. O parâmetro
-`servico` é lido no cliente e aceita somente `profissionais`, `empresas` e
-`campanhas`. Valores desconhecidos ou ausentes mantêm o select sem seleção.
+`servico` é lido no cliente e aceita somente `profissionais`, `empresas`,
+`campanhas` e `contabilidade`. Valores desconhecidos ou ausentes mantêm o select sem seleção.
 A opção “Ainda não sei” pode ser escolhida manualmente. A navegação para outro
 serviço reinicia o formulário, sem persistir os dados preenchidos.
 
@@ -475,13 +475,19 @@ A tela inicial usa uma ilustração 3D própria em `public/images/home/`:
 no notebook e no celular é fictícia.
 
 
-## Demonstração do sistema contábil em `/modelos`
+## Sistema contábil, carrossel e navegação
 
-A seção `AccountingSystemSection`, abaixo dos modelos (`/modelos/#sistemas`), apresenta o
-sistema para escritórios de contabilidade e abre a demonstração em nova aba. O endereço
-fica em `src/data/links.ts`. A demonstração é um site Firebase separado, publicado a
-partir da pasta `demonstracao` do repositório privado `escritorio-contabil`. Ela não é um
-modelo de landing page, então não entra em `src/data/templates.ts`.
+- **Página do sistema:** `/servicos/escritorio-contabil/` descreve o sistema para escritórios
+  de contabilidade e abre a demonstração em nova aba. Os endereços ficam em
+  `src/data/links.ts`. A demonstração é um site Firebase separado, publicado a partir da
+  pasta `demonstracao` do repositório privado `escritorio-contabil`.
+- **Serviços:** `FeaturedSolutions` traz dois itens, o sistema e os modelos de landing page.
+  É o caminho para `/modelos`, que saiu do menu e do rodapé e continua no mesmo endereço.
+- **Home:** `HeroCarousel` recebe `HeroSection` e `AccountingHeroSlide` como slides. Usa
+  rolagem nativa com `scroll-snap`, sem biblioteca. A troca automática (7 s) para com o
+  mouse, o toque ou o foco sobre os slides, tem botão de pausa e começa desligada para quem
+  prefere menos movimento.
+- **Contato:** `?servico=contabilidade` seleciona "Sistema para escritório de contabilidade".
 
-`public/images/sistemas/escritorio-contabil.webp` (1600×1000) é uma captura real da
-demonstração, com dados fictícios. Se as telas mudarem, gerar uma nova.
+As imagens em `public/images/sistemas/` (1600×1000 e 585×1200) são capturas reais da
+demonstração, com dados fictícios. Se as telas mudarem, gerar novas.

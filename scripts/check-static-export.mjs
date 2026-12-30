@@ -6,6 +6,7 @@ const requiredHTML = [
   "index.html",
   "404.html",
   "servicos/index.html",
+  "servicos/escritorio-contabil/index.html",
   "modelos/index.html",
   "como-funciona/index.html",
   "contato/index.html",

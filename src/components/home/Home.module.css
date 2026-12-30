@@ -80,6 +80,135 @@
   }
 }
 
+/* Carrossel do topo: cada slide é uma seção .hero com a largura da tela. */
+.carousel {
+  position: relative;
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.track {
+  display: flex;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.slide {
+  display: grid;
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.controls {
+  padding-block: 0.5rem 1rem;
+}
+
+.control {
+  display: inline-flex;
+  width: 2.75rem;
+  height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.375rem;
+  color: color-mix(in srgb, var(--primary-foreground) 85%, transparent);
+  transition: background-color 150ms, color 150ms;
+}
+
+.control:hover {
+  background: color-mix(in srgb, var(--primary-foreground) 10%, transparent);
+  color: var(--primary-foreground);
+}
+
+.carousel :is(a, button):focus-visible {
+  outline-color: var(--primary-foreground);
+  outline-offset: -2px;
+}
+
+.dot span {
+  width: 0.625rem;
+  height: 0.625rem;
+  border: 1px solid var(--primary-foreground);
+  border-radius: 999px;
+  transition: width 150ms;
+}
+
+.dot[aria-current] span {
+  width: 1.5rem;
+  background: var(--primary-foreground);
+}
+
+.systemContent {
+  display: grid;
+  align-content: start;
+  gap: 2.5rem;
+}
+
+.systemVisual {
+  position: relative;
+  display: block;
+  max-width: 40rem;
+  padding: 0 8% 6% 0;
+}
+
+.systemScreen,
+.systemPhone {
+  height: auto;
+  border: 1px solid color-mix(in srgb, var(--primary-foreground) 25%, transparent);
+  box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 0.35);
+}
+
+.systemScreen {
+  width: 100%;
+  border-radius: 0.75rem;
+}
+
+.systemPhone {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 22%;
+  border-radius: 1rem;
+}
+
+@media (min-width: 64rem) {
+  .carousel .heroContent {
+    padding-block: 4rem 5.5rem;
+  }
+
+  .controls {
+    position: absolute;
+    inset: auto 0 1rem;
+    padding: 0;
+    pointer-events: none;
+  }
+
+  .control {
+    pointer-events: auto;
+  }
+
+  .systemContent {
+    grid-template-columns: 41fr 59fr;
+    align-items: center;
+    gap: 3rem;
+  }
+
+  .systemContent .heroText {
+    width: auto;
+  }
+
+  .systemVisual {
+    max-width: none;
+  }
+}
+
 .cta {
   position: relative;
   overflow: hidden;

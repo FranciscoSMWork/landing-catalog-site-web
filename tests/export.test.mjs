@@ -148,13 +148,40 @@ test("home hero exports both versions of the illustration with alternative text"
   for (const asset of [desktop.srcSet, mobile.src]) assert.ok(fs.statSync(path.join(output, asset)).size > 0);
 });
 
-test("catálogo exportado apresenta a demonstração do sistema contábil", () => {
-  const html = read("modelos/index.html");
-  const demo = tags(html, "a").filter((link) => link.href === "https://escritorio-contabil-demo.web.app/");
-  assert.equal(demo.length, 1);
-  assert.equal(demo[0].target, "_blank");
-  assert.equal(demo[0].rel, "noopener noreferrer");
-  const image = tags(html, "img").find((item) => item.src === "/images/sistemas/escritorio-contabil.webp");
-  assert.ok(image?.alt);
-  assert.ok(fs.statSync(path.join(output, image.src)).size > 0);
+const systemRoute = "/servicos/escritorio-contabil";
+const systemDemo = "https://escritorio-contabil-demo.web.app/";
+const visible = (html) => html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
+const linksTo = (html, route) => tags(visible(html), "a").filter((link) => link.href.replace(/\/$/, "") === route);
+
+test("carrossel da Home tem os dois slides, um único h1 e leva à página do sistema", () => {
+  const html = read("index.html");
+  assert.equal((html.match(/aria-roledescription="slide"/g) || []).length, 2);
+  assert.equal(tags(html, "h1").length, 1);
+  assert.equal(linksTo(html, systemRoute).length, 2, "botão e imagem");
+  assert.equal(linksTo(html, systemDemo.slice(0, -1)).length, 0, "a demonstração só abre pela página do sistema");
+});
+
+test("Serviços apresenta o sistema e os modelos; Modelos sai do menu e do rodapé", () => {
+  const services = read("servicos/index.html");
+  assert.equal(linksTo(services, systemRoute).length, 1);
+  assert.equal(linksTo(services, "/modelos").length, 1);
+  for (const page of ["index.html", "contato/index.html", "como-funciona/index.html", "modelos/index.html"]) {
+    assert.equal(linksTo(read(page), "/modelos").length, 0, page);
+  }
+  assert.ok(!read("modelos/index.html").includes(systemDemo));
+});
+
+test("página do sistema contábil tem SEO, imagem, demonstração em nova aba e orçamento já selecionado", () => {
+  const html = read("servicos/escritorio-contabil/index.html");
+  assert.equal(canonical(html), "https://maierweb.com.br/servicos/escritorio-contabil/");
+  assert.equal(tags(html, "h1").length, 1);
+  const demos = linksTo(html, systemDemo.slice(0, -1));
+  assert.equal(demos.length, 2);
+  for (const demo of demos) {
+    assert.equal(demo.target, "_blank");
+    assert.equal(demo.rel, "noopener noreferrer");
+  }
+  assert.ok(tags(visible(html), "a").some((link) => /^\/contato\/?\?servico=contabilidade$/.test(link.href)));
+  assert.ok(tags(html, "img").find((item) => item.src === "/images/sistemas/escritorio-contabil.webp")?.alt);
+  assert.ok(fs.statSync(path.join(output, new URL(metadata(html, "og:image")).pathname)).size > 0);
 });

@@ -20,7 +20,6 @@ export function Footer() {
         </div>
         <nav aria-label="Links institucionais" className="flex flex-wrap gap-x-5 gap-y-1">
           <Link href="/servicos" className={linkClass}>Serviços</Link>
-          <Link href="/modelos" className={linkClass}>Modelos</Link>
           <Link href="/como-funciona" className={linkClass}>Como funciona</Link>
           <Link href="/contato" className={linkClass}>Contato</Link>
           <a href={aboutMeUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>Sobre mim<span className="sr-only"> (abre em nova aba)</span></a>
