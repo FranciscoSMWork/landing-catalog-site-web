@@ -165,6 +165,7 @@ test("Serviços apresenta o sistema e os modelos; Modelos sai do menu e do rodap
   const services = read("servicos/index.html");
   assert.equal(linksTo(services, systemRoute).length, 1);
   assert.equal(linksTo(services, "/modelos").length, 1);
+  assert.equal((visible(services).match(/<section\b/g) ?? []).length, 2, "só a apresentação e as soluções");
   for (const page of ["index.html", "contato/index.html", "como-funciona/index.html", "modelos/index.html"]) {
     assert.equal(linksTo(read(page), "/modelos").length, 0, page);
   }
