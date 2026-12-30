@@ -147,3 +147,14 @@ test("home hero exports both versions of the illustration with alternative text"
   assert.ok(desktop?.media && mobile?.alt);
   for (const asset of [desktop.srcSet, mobile.src]) assert.ok(fs.statSync(path.join(output, asset)).size > 0);
 });
+
+test("catálogo exportado apresenta a demonstração do sistema contábil", () => {
+  const html = read("modelos/index.html");
+  const demo = tags(html, "a").filter((link) => link.href === "https://escritorio-contabil-demo.web.app/");
+  assert.equal(demo.length, 1);
+  assert.equal(demo[0].target, "_blank");
+  assert.equal(demo[0].rel, "noopener noreferrer");
+  const image = tags(html, "img").find((item) => item.src === "/images/sistemas/escritorio-contabil.webp");
+  assert.ok(image?.alt);
+  assert.ok(fs.statSync(path.join(output, image.src)).size > 0);
+});

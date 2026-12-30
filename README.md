@@ -473,3 +473,15 @@ A tela inicial usa uma ilustração 3D própria em `public/images/home/`:
 `hero-desk.webp` (3840×1230, fundo a partir de 1024 px) e `hero-desk-mobile.webp`
 (1280×800, recorte exibido abaixo do texto em telas menores). A página que aparece
 no notebook e no celular é fictícia.
+
+
+## Demonstração do sistema contábil em `/modelos`
+
+A seção `AccountingSystemSection`, abaixo dos modelos (`/modelos/#sistemas`), apresenta o
+sistema para escritórios de contabilidade e abre a demonstração em nova aba. O endereço
+fica em `src/data/links.ts`. A demonstração é um site Firebase separado, publicado a
+partir da pasta `demonstracao` do repositório privado `escritorio-contabil`. Ela não é um
+modelo de landing page, então não entra em `src/data/templates.ts`.
+
+`public/images/sistemas/escritorio-contabil.webp` (1600×1000) é uma captura real da
+demonstração, com dados fictícios. Se as telas mudarem, gerar uma nova.
