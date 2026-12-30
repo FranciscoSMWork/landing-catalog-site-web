@@ -110,8 +110,7 @@ O Footer é síncrono e calcula o copyright durante a geração estática, sem
 
 ## Páginas institucionais — Etapa 4
 
-- `/servicos`: três categorias em seções verticais, com público ou aplicações,
-  funcionalidades possíveis e links de orçamento específicos por serviço.
+- `/servicos`: apresentação e, em `FeaturedSolutions`, as soluções com demonstração.
 - `/como-funciona`: cinco etapas, materiais necessários, manutenção opcional
   e chamada para contato.
 - `/contato`: formulário visual com validação ao sair dos campos. Campos

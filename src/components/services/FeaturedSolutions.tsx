@@ -27,7 +27,7 @@ const solutions = [
 
 export function FeaturedSolutions() {
   return (
-    <Section aria-labelledby="solutions-title" className="border-b border-border">
+    <Section aria-labelledby="solutions-title">
       <Container>
         <div className="max-w-reading">
           <Heading level="h2" id="solutions-title" className="text-balance">Soluções para ver funcionando.</Heading>
