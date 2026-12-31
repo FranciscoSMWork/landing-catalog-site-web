@@ -1,6 +1,6 @@
 // Contatos profissionais exibidos no site e usados pelo formulário de orçamento.
 export const contact = {
-  email: "franciscosmwork@outlook.com",
+  email: "maierweb.contato@gmail.com",
   phoneDisplay: "+55 (51) 99746-5222",
   phoneE164: "+5551997465222",
 };

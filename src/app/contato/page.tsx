@@ -19,7 +19,6 @@ export default function ContactPage() {
     <>
       <Section spacing="lg" aria-labelledby="contact-title" className="bg-band">
         <Container variant="narrow">
-          <Badge onBand>ENTRE EM CONTATO</Badge>
           <Heading id="contact-title" className="mt-6 text-balance">Vamos conversar sobre seu projeto?</Heading>
           <p className="mt-6 text-foreground/75 sm:text-lg">Fale direto comigo pelo WhatsApp ou e-mail, ou preencha o formulário abaixo e envie sua ideia com a mensagem já pronta.</p>
           <div className="mt-8">
